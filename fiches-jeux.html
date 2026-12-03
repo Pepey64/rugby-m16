@@ -92,6 +92,14 @@ th{font-family:var(--display);text-transform:uppercase;background:var(--soft)}
 a{color:var(--pitch)}
 @media(max-width:620px){.two,.period{grid-template-columns:1fr}.slot .row{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
+#printzone{display:none}
+@media print{body>*:not(#printzone){display:none!important}#printzone{display:block!important;color:#000;background:#fff;font:11pt/1.4 system-ui,sans-serif}
+#printzone .pbtn{display:none}#printzone header{border-bottom:3px solid #42822f;padding:0 0 8px;margin-bottom:6px}#printzone h1{font-size:20pt;margin:2px 0;text-transform:uppercase;line-height:1.1}
+#printzone section{border:1px solid #bbb;border-radius:6px;margin:8px 0;padding:8px}#printzone .hd{display:flex;gap:8px;align-items:flex-start;border-left:5px solid;padding-left:8px;margin-bottom:6px;break-inside:avoid}
+#printzone .lt{font-weight:800;background:#42822f;color:#fff;border-radius:50%;min-width:28px;height:28px;display:grid;place-items:center}#printzone h2{margin:0;font-size:14pt;text-transform:uppercase}
+#printzone h3{margin:8px 0 2px;font-size:10.5pt;text-transform:uppercase;color:#2f6322}#printzone .tm{font-size:9.5pt;color:#444}#printzone ul,#printzone ol{margin:2px 0;padding-left:1.2em}
+#printzone .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}#printzone svg{display:block;width:100%;max-width:9cm;height:auto;break-inside:avoid}#printzone figure{margin:6px 0;break-inside:avoid}#printzone figcaption{font-size:9.5pt;color:#444}
+#printzone .note{background:#eef4ea;padding:6px 8px;border-radius:4px}@page{margin:12mm}}
 </style>
 </head>
 <body>
@@ -105,6 +113,7 @@ a{color:var(--pitch)}
 <main><div class="wrap" id="view"></div></main>
 <div class="sheet" id="sheet"><div class="box" id="box"></div></div>
 <div class="toast" id="toast"></div>
+<div id="printzone"></div>
 
 <script>
 {
@@ -2145,7 +2154,7 @@ function vSeance(){
    <div class="row"><input type="number" min="0" max="60" inputmode="numeric" aria-label="Minutes" data-min="${i}" value="${+s.min||0}" style="min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--bg)">
    <select data-fid="${i}" style="min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--bg)">${opts(s.fid)}</select></div>
    <div class="row"><span class="hint">${f?`<a href="#seance" data-open="${esc(f.id)}">Voir la fiche</a>`:'Notes'}</span><input data-note="${i}" placeholder="Consignes, lancement, matériel…" value="${esc(s.note)}" style="min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--bg)"></div></div></div>`}).join('')}
-  <div class="actions"><button class="btn" id="ssave">Enregistrer la séance</button><button class="btn ghost" id="scopy">Copier pour WhatsApp</button><button class="btn ghost" id="spage">Page à partager</button><button class="btn ghost" id="snew">Nouvelle séance</button></div>
+  <div class="actions"><button class="btn" id="ssave">Enregistrer la séance</button><button class="btn ghost" id="scopy">Copier pour WhatsApp</button><button class="btn ghost" id="spage">Page à partager</button><button class="btn red" id="sprint">🖨 Imprimer la séance</button><button class="btn ghost" id="snew">Nouvelle séance</button></div>
   <h3>Mes séances enregistrées</h3>
   ${seances.length?`<div class="saved">${seances.map(x=>`<span class="panel" style="display:flex;gap:8px;align-items:center"><button class="btn ghost" data-load="${esc(x.id)}">${esc(x.date)} · ${esc(x.titre||thOf(x.th).n)} · ${esc(x.cat)}</button><button class="x" style="background:var(--att)" data-sdel="${esc(x.id)}" aria-label="Supprimer">×</button></span>`).join('')}</div>`:'<div class="empty">Aucune séance enregistrée pour l\'instant.</div>'}`;
 }
@@ -2167,10 +2176,15 @@ function sharePage(){const t=thOf(cur.th);let h=0;
     ${f?pitch(f.s).replace(/var\(--pitch\)/g,'#42822f').replace(/var\(--deep\)/g,'#2f6322')+`<h3>Mise en place</h3><p>${esc(f.mep)}</p><div class="two"><div><h3>Ce qu'on dit</h3>${ul(f.ess)}</div>${f.evo&&f.evo.length?`<div><h3>Évolutions</h3>${ul(f.evo)}</div>`:f.sch?'':`<div><h3>Exercices</h3>${ul(f.prog)}</div>`}</div>`+(f.prog&&f.prog.length&&f.sch?(()=>{const pf=x=>pitch(x).replace(/var\(--pitch\)/g,'#42822f').replace(/var\(--deep\)/g,'#2f6322');return schAt(f,-1,pf)+'<h3>Exercices et schémas</h3>'+progHTML(f,pf)})():''):''}
     ${s.note?`<p class="note"><b>Note :</b> ${esc(s.note)}</p>`:''}</section>`}).join('');
   return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(cur.titre||'Séance '+cur.cat)} – ${esc(cur.date)}</title>
-<style>body{margin:0;font:16px/1.5 system-ui,-apple-system,sans-serif;background:#f3f5f1;color:#18221b}header{background:#42822f;color:#fff;padding:20px 16px}header h1{margin:4px 0;font-size:30px;line-height:1.05;text-transform:uppercase}.w{max-width:760px;margin:0 auto}main{padding:8px 12px 40px}section{background:#fff;border:1px solid #d6ddd5;border-radius:10px;margin:14px 0;padding:12px;break-inside:avoid}.hd{display:flex;gap:10px;align-items:flex-start;border-left:6px solid;padding-left:10px;margin-bottom:10px}.lt{font-weight:800;font-size:22px;background:#42822f;color:#fff;border-radius:50%;min-width:38px;height:38px;display:grid;place-items:center}h2{margin:0;font-size:21px;text-transform:uppercase;line-height:1.1}h3{margin:12px 0 2px;font-size:15px;text-transform:uppercase;color:#2f6322}.tm{font-size:13.5px;color:#56635a}svg{display:block;width:100%;height:auto;border-radius:6px}ul{margin:4px 0;padding-left:1.2em}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.note{background:#eef4ea;padding:8px 10px;border-radius:6px}.meta{opacity:.95}@media(max-width:560px){.two{grid-template-columns:1fr}}</style></head><body>
+<style>body{margin:0;font:16px/1.5 system-ui,-apple-system,sans-serif;background:#f3f5f1;color:#18221b}header{background:#42822f;color:#fff;padding:20px 16px}header h1{margin:4px 0;font-size:30px;line-height:1.05;text-transform:uppercase}.w{max-width:760px;margin:0 auto}main{padding:8px 12px 40px}section{background:#fff;border:1px solid #d6ddd5;border-radius:10px;margin:14px 0;padding:12px;break-inside:avoid}.hd{display:flex;gap:10px;align-items:flex-start;border-left:6px solid;padding-left:10px;margin-bottom:10px}.lt{font-weight:800;font-size:22px;background:#42822f;color:#fff;border-radius:50%;min-width:38px;height:38px;display:grid;place-items:center}h2{margin:0;font-size:21px;text-transform:uppercase;line-height:1.1}h3{margin:12px 0 2px;font-size:15px;text-transform:uppercase;color:#2f6322}.tm{font-size:13.5px;color:#56635a}svg{display:block;width:100%;height:auto;border-radius:6px}ul{margin:4px 0;padding-left:1.2em}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.note{background:#eef4ea;padding:8px 10px;border-radius:6px}.meta{opacity:.95}@media(max-width:560px){.two{grid-template-columns:1fr}}.pbtn{position:fixed;right:14px;bottom:14px;border:0;border-radius:999px;background:#d7322d;color:#fff;font:700 16px system-ui;padding:12px 18px;box-shadow:0 4px 12px rgba(0,0,0,.25);cursor:pointer}@media print{.pbtn{display:none}body{background:#fff}header{background:#fff!important;color:#000!important;border-bottom:3px solid #42822f;padding:0 0 8px!important}section{break-inside:auto;border-color:#bbb}svg,figure,.hd{break-inside:avoid}svg{max-width:9cm}@page{margin:12mm}}</style></head><body><button class="pbtn" onclick="print()">🖨 Imprimer</button>
 <header><div class="w"><div class="meta">${esc(fmtD(cur.date))}${cur.lieu?' · '+esc(cur.lieu):''}</div><h1>${esc(cur.titre||'Séance '+cur.cat)}</h1><div class="meta">${esc(cur.cat)} · Thème : <b>${esc(t.n)}</b> · ${totMin()} min</div>${cur.mat?`<div class="meta">Matériel : ${esc(cur.mat)}</div>`:''}</div></header>
 <main class="w">${blocks}<p class="tm">Rouge = attaque · bleu = défense · jaune = éducateur · ▲ plot · trait plein = course · pointillés = passe</p></main></body></html>`}
 let dl=null;try{window.claude&&claude.use('downloads').then(d=>{dl=d})}catch(e){}
+function printSeance(){
+  if(!used().length){toast('Choisis d\'abord des jeux pour la séance');return}
+  if(window.claude){$('#box').innerHTML=`<div class="head" style="background:var(--pitch)"><h2>Imprimer</h2><button class="x" data-close aria-label="Fermer">×</button></div><div class="body"><p>L'impression n'est pas possible dans l'application Claude. Deux solutions :</p><ul><li>ouvre le site <a href="https://pepey64.github.io/rugby-m16/fiches-jeux.html#seance">pepey64.github.io/rugby-m16</a> et appuie sur « Imprimer la séance » ;</li><li>ou utilise « Page à partager », ouvre le fichier puis appuie sur « Imprimer ».</li></ul></div>`;$('#sheet').classList.add('open');return}
+  const h=sharePage(),m=h.match(/<body>([\s\S]*)<\/body>/);$('#printzone').innerHTML=m?m[1]:'';
+  closeSheet();setTimeout(()=>{try{window.print()}catch(e){toast('Impression impossible ici')}},60)}
 async function savePage(){const html=sharePage(),name=`seance-${cur.date}-${(cur.titre||cur.cat).toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}.html`;
   if(!window.claude){try{const u=URL.createObjectURL(new Blob([html],{type:'text/html'})),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);toast('Page téléchargée : envoie-la aux coachs');return}catch(err){}}
   if(dl){try{await dl.save({filename:name,data:html});toast('Page enregistrée : envoie-la aux coachs');return}catch(err){if(err&&err.code==='declined')return}}
@@ -2280,6 +2294,7 @@ document.addEventListener('click',e=>{
   if(e.target.id==='ssave'){const i=seances.findIndex(s=>s.id===cur.id);const c=JSON.parse(JSON.stringify(cur));if(i>=0)seances[i]=c;else seances.unshift(c);LS.set('seances',seances);render();toast('Séance enregistrée');return}
   if(e.target.id==='scopy'){copy(seanceText());return}
   if(e.target.id==='spage'){savePage();return}
+  if(e.target.id==='sprint'){printSeance();return}
   if(e.target.id==='snew'){cur=newSeance();saveCur();render();return}
   if(g('data-load')){cur=JSON.parse(JSON.stringify(seances.find(s=>s.id===q('data-load'))));saveCur();render();toast('Séance chargée');return}
   if(g('data-sdel')){seances=seances.filter(s=>s.id!==q('data-sdel'));LS.set('seances',seances);render();return}
