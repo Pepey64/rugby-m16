@@ -63,6 +63,7 @@ h3{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size
 .panel h4{font-family:var(--display);font-size:18px;text-transform:uppercase;margin:0 0 4px}
 .panel ul{margin:.2em 0;padding-left:1.2em}
 li::marker{color:var(--pitch);font-weight:700}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}.sgrid figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden}.sgrid figcaption{padding:8px 10px;font-size:14px;color:var(--muted)}
 .why{background:var(--soft);border-left:4px solid var(--pitch);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--muted);margin:6px 0}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #111;vertical-align:-1px;margin-right:4px}
@@ -1774,6 +1775,90 @@ SK('conservation','31',206,'Technique : le ruck classique',2,
  '13. Même chose, mais les joueurs ne viennent pas de l\'axe ensemble : la liaison avant l\'impact demande une coordination plus fine. Depuis des portes de plots (a, b, c, d, e) on impose de venir : du même côté (b ou d) ; d\'un côté et de l\'axe (b ou d + c) ; de côtés opposés (b et d) ; de côtés opposés après recul (a et e) ; du même côté après recul (a ou e). L\'éducateur contrôle le placement des têtes à l\'extérieur.',
  '14. Les joueurs doivent se retrouver et se lier avant le nettoyage en s\'adaptant à une incertitude : face à deux boucliers, l\'entraîneur annonce la cible au dernier moment. Depuis des portes définies (a à e), courses imposées, seul ou à deux ; têtes à l\'extérieur contrôlées. Évolution : dès que c\'est satisfaisant, ajouter un ballon au sol devant un bouclier, lui aussi au sol : les nettoyeurs doivent se lier et déblayer le bouclier en enjambant bouclier et ballon sans les toucher.');
  s.mep=s.mep.replace('','');}
+{const SCH={
+S1:[
+ {c:'Ex. 1 · Le carré : 4 passeurs aux coins, le joueur du centre reçoit puis rend, bassin de face.',s:{c:[[38,20],[62,20],[38,44],[62,44]],a:[[38,20],[62,20],[38,44],[62,44],[50,32]],b:[39,21],p:[[40,22,48,30],[52,34,60,42]],t:[[50,27,'R']]}},
+ {c:'Ex. 2 · Couloir de plots : courir droit, puis passer au joueur en profondeur à la sortie.',s:{c:[[24,28],[44,28],[64,28],[24,36],[44,36],[64,36]],a:[[22,32],[58,46]],b:[23,32],r:[[24,32,64,32]],p:[[64,33,59,44]]}},
+ {c:'Ex. 5 · Quatre joueurs en profondeur : envoyer le ballon en bout de ligne, courses droites.',s:{a:[[30,12],[25,24],[20,36],[15,48]],b:[31,12],r:[[32,12,70,12],[27,24,70,24],[22,36,70,36],[17,48,70,48]],p:[[34,13,28,23],[29,25,23,35],[24,37,18,47]]}},
+ {c:'Ex. 10 · 2 contre 1 : A1 rentre pour fixer D, A2 garde sa profondeur puis passe du profond au « à plat ».',s:{a:[[28,24],[22,40]],d:[[56,30]],b:[29,24],r:[[30,24,50,28],[24,40,84,44]],p:[[50,29,46,40]],t:[[28,19,'A1'],[22,35,'A2'],[56,25,'D']]}},
+ {c:'Ex. 11 · 3 contre 2 : A1 fixe D1, A2 fixe D2 par une course rentrante, A3 juge son 1 contre 1.',s:{a:[[26,16],[22,30],[18,44]],d:[[54,20],[54,38]],b:[27,16],r:[[28,16,48,20],[24,30,46,34],[20,44,84,48]],p:[[46,21,40,30],[44,35,36,44]],t:[[26,11,'A1'],[22,25,'A2'],[18,39,'A3']]}}],
+S2:[
+ {c:'Ex. 2 · Par trois en marchant : le 2e reçoit et passe sur un pas au 3e.',s:{a:[[30,18],[30,32],[30,46]],b:[31,18],r:[[32,18,56,18],[32,32,56,32],[32,46,56,46]],p:[[34,19,34,31],[38,33,38,45]],t:[[25,32,'2']]}},
+ {c:'Ex. 6 · Le bouclier presse le joueur du milieu : passe sur un pas puis gérer l\'impact.',s:{a:[[26,16],[30,28],[26,40],[22,52]],d:[[44,28]],b:[27,16],r:[[44,28,34,28]],p:[[28,17,29,26],[31,30,27,39]],t:[[44,23,'B']]}},
+ {c:'Ex. 9 · Deux boucliers pressent les deux joueurs du milieu : deux passes sur un pas.',s:{a:[[26,12],[28,24],[28,36],[24,48]],d:[[42,24],[44,36]],b:[27,12],r:[[42,24,32,24],[44,36,32,36]],p:[[28,13,28,22],[29,26,29,34],[29,38,25,47]]}}],
+S3:[
+ {c:'Le principe : le porteur oblique vers la touche, le receveur passe dans son dos, ballon masqué.',s:{a:[[30,22],[30,42]],d:[[60,26],[60,40]],b:[31,22],r:[[32,22,50,34],[32,42,60,20]],p:[[48,33,46,30]]}},
+ {c:'Ex. 3 · Trois couloirs : le porteur central part en travers, l\'extérieur ramène le ballon au centre en croisée.',s:{z:[[8,4,84,18],[8,42,84,18]],a:[[24,32],[30,50]],b:[25,32],r:[[26,32,46,48],[32,50,58,30]],p:[[45,47,43,44]]}},
+ {c:'Ex. 5 · 2 contre 2 : si D1 suit A1, croisée pour A2 ; si D2 anticipe, feinte et A1 accélère dehors.',s:{a:[[28,26],[24,42]],d:[[54,26],[54,42]],b:[29,26],r:[[30,26,46,38],[26,42,58,26]],p:[[44,37,42,35]],t:[[28,21,'A1'],[24,37,'A2']]}}],
+S4:[
+ {c:'Le principe : A1 passe à A2, contourne par une course arrondie ; A2 rentre pour fixer et rend à plat.',s:{a:[[26,26],[26,38]],d:[[56,34]],b:[27,26],p:[[28,27,27,36],[40,32,48,46]],r:[[28,38,40,32],[24,26,32,48],[32,48,70,50]],t:[[26,21,'A1'],[22,40,'A2']]}},
+ {c:'Ex. 7 · Sautée/redoublée : passe longue de P qui saute A1 ; A1 redouble à l\'extérieur de A2.',s:{e:[[14,30]],a:[[24,22],[22,42]],b:[15,30],p:[[16,31,21,41],[30,40,38,50]],r:[[22,42,30,40],[26,22,30,50],[30,50,62,54]],t:[[14,25,'P'],[24,17,'A1'],[18,44,'A2']]}},
+ {c:'Ex. 9 · 2 contre 2 : D2 en retard → A2 sert A1 dehors ; D2 anticipe → A2 feinte et prend l\'intervalle.',s:{a:[[26,24],[24,38]],d:[[54,24],[54,40]],b:[25,38],r:[[26,38,42,34],[26,24,40,50],[42,34,60,30]],p:[[42,35,42,49]],t:[[26,19,'A1'],[20,38,'A2'],[54,35,'D2']]}}],
+S6:[
+ {c:'Le principe : plaqué au sol, ballon collé à la poitrine, extension des deux bras vers le soutien axial.',s:{a:[[48,32],[32,32]],d:[[52,30]],b:[46,32],p:[[45,32,35,32]],t:[[48,27,'plaqué'],[32,27,'soutien']]}},
+ {c:'Ex. 5 · Par trois avec rotation : plaqué → soutien axial, soutien → nouveau porteur, plaqueur → plaqué.',s:{a:[[40,30],[28,30]],d:[[44,28]],b:[38,30],p:[[37,30,30,30]],r:[[28,30,20,44],[44,28,60,20]],t:[[40,25,'1'],[28,25,'2'],[45,23,'3']]}}],
+S8:[
+ {c:'Ex. 1 · De profil, fléchi : percuter le bouclier de bas en haut par transfert du poids.',s:{a:[[42,32]],d:[[50,32]],b:[40,34],r:[[34,32,47,32]]}},
+ {c:'Ex. 4 · Couloir de boucliers (5 m de large, tous les 3 m) : percuter et rebondir de l\'un à l\'autre.',s:{z:[[20,24,64,16]],d:[[34,24],[46,40],[58,24],[70,40]],a:[[22,32]],b:[23,32],r:[[24,32,32,26],[34,26,44,38],[46,38,56,26],[58,26,68,38],[70,38,84,32]]}},
+ {c:'Ex. 3 · Recevoir le ballon, percuter le bouclier puis marquer à 5 m.',s:{a:[[60,32]],d:[[74,32]],e:[[56,50]],b:[61,32],p:[[56,48,60,34]],r:[[62,32,72,32],[76,32,88,32]],z:[[84,4,8,56]]}}],
+S13:[
+ {c:'Ex. 1 · Percuter de profil, repousser sur 2 m, glisser au sol et poser le ballon immobile.',s:{a:[[44,32]],d:[[50,32]],b:[42,36],r:[[38,32,48,32]],t:[[42,42,'pose']]}},
+ {c:'Ex. 5 · Trois joueurs et un relayeur face à trois boucliers : percuter, libérer, le relayeur relance le suivant.',s:{e:[[22,32]],a:[[28,20],[28,32],[28,44]],d:[[44,20],[44,32],[44,44]],b:[29,20],r:[[30,20,42,20]],p:[[22,30,27,22]],t:[[22,37,'R']]}}],
+S15:[
+ {c:'Ex. 5 · Courir droit entre deux piquets, puis passe vissée au joueur du côté opposé.',s:{c:[[34,26],[34,38]],a:[[22,32],[50,50]],b:[23,32],r:[[24,32,40,32]],p:[[40,33,49,48]]}},
+ {c:'Ex. 6 · Triangle de piquets : A contourne son piquet et envoie main droite vers C, qui envoie main gauche vers B…',s:{c:[[30,18],[70,18],[50,48]],a:[[30,18],[70,18],[50,48]],b:[31,19],p:[[32,19,68,19],[68,21,52,46],[48,46,32,21]],t:[[30,13,'A'],[70,13,'C'],[50,55,'B']]}},
+ {c:'Ex. 12 · Le demi de mêlée sert la ligne avant la ligne d\'avantage ; après 3 réussites, on avance les plots.',s:{e:[[20,32]],a:[[30,24],[26,16],[22,8]],z:[[44,4,0.1,56]],b:[21,32],p:[[22,31,29,25],[28,22,26,18],[25,14,23,10]],t:[[46,8,'ligne']]}},
+ {c:'Ex. 13 · Chronomètre : du « top » du 9 jusqu\'à la prise de balle du dernier joueur.',s:{e:[[18,40]],a:[[26,32],[32,24],[38,16],[44,8]],b:[19,40],p:[[20,39,25,33],[28,30,31,25],[34,22,37,17],[40,14,43,9]],t:[[18,46,'9']]}}],
+S16:[
+ {c:'Placement des pieds : pied arrière près du ballon, pied avant tendu vers le destinataire.',s:{e:[[36,32]],a:[[66,22]],b:[38,34],p:[[40,33,64,23]],t:[[36,40,'9']]}},
+ {c:'Ex. 3 · Ballon posé au sol pointe vers le receveur : main directrice derrière et sous le ballon.',s:{e:[[44,32]],a:[[64,32]],b:[46,32],p:[[48,32,62,32]],t:[[54,28,'4-5 m']]}},
+ {c:'Doublettes d\'avants : A1 percute et passe au sol, A2 nettoie, le 9 sert le 10 ou A2.',s:{a:[[40,30],[36,26],[22,44],[30,48]],d:[[46,30]],e:[[34,36]],b:[38,33],p:[[33,38,24,43]],t:[[40,25,'A1'],[34,21,'A2'],[34,41,'9'],[22,50,'10']]}},
+ {c:'Ex. 11 · Concours en doublette : passe vissée au partenaire au plot, qui pose et court au plot suivant.',s:{c:[[20,20],[36,20],[52,20],[68,20],[20,44],[36,44],[52,44],[68,44]],a:[[20,20],[36,20],[20,44],[36,44]],b:[21,21],p:[[22,21,34,21],[22,45,34,45]],r:[[20,20,52,22]]}}],
+S17:[
+ {c:'Ex. 2 · Face à face : passe en coup de pied rasant qui rebondit vers le partenaire.',s:{a:[[30,32],[70,32]],b:[32,32],p:[[32,32,68,32]]}},
+ {c:'Ex. 3 · Concours de précision : faire passer le ballon entre des portes de plots de 5 à 15 m.',s:{a:[[20,32]],c:[[40,28],[40,34],[54,22],[54,26],[68,36],[68,40]],b:[22,32],p:[[22,32,54,24]]}},
+ {c:'Ex. 6 · Changement de direction dans l\'intervalle annoncé, puis rasant derrière pour soi-même.',s:{e:[[46,10]],c:[[50,26],[50,38]],a:[[24,32]],b:[25,32],r:[[26,32,44,30],[50,32,74,38]],p:[[46,31,72,34]]}},
+ {c:'Ex. 12 · Deux attaquants et un relayeur face à trois défenseurs : jouer dans leur dos.',s:{e:[[16,32]],a:[[26,26],[24,38]],d:[[44,22],[44,32],[44,42]],b:[27,26],r:[[44,22,38,24],[44,42,38,40],[26,38,64,44]],p:[[30,27,62,40]]}}],
+S21:[
+ {c:'Ex. 1 · Seul : frapper avec effet rétro pour que le ballon revienne vers soi après le rebond.',s:{a:[[40,32]],b:[42,32],p:[[42,32,60,32],[60,32,50,32]]}},
+ {c:'Ex. 6 · Face à un contreur bras levés : jouer par-dessus pour soi-même.',s:{a:[[30,32]],d:[[44,32]],b:[32,32],p:[[32,32,62,34]],r:[[30,32,36,40],[36,40,60,36]]}},
+ {c:'Ex. 3 · Concours : atteindre des cibles à 5-10 m (zone, joueur fixe, bouclier).',s:{a:[[20,32],[60,18]],z:[[52,28,8,8]],d:[[64,46]],b:[22,32],p:[[22,32,56,32]]}},
+ {c:'Ex. 7 · Par deux : traverser en passes au pied en cloche, le partenaire part derrière le botteur.',s:{a:[[30,24],[24,40]],b:[31,24],r:[[30,24,50,22],[24,40,62,36]],p:[[32,24,60,34]]}}],
+S23:[
+ {c:'Ex. 1 · Face à face à 10-15 m : réception pieds au sol, de profil, en se tournant vers son camp.',s:{a:[[30,32],[64,32]],b:[30,32],p:[[32,32,62,32]],t:[[64,26,'J\'ai !']]}},
+ {c:'Ex. 3 · Sous les poteaux, dos au botteur : se retourner, capter, taper en touche, puis faire un « marque ».',s:{z:[[84,4,8,56]],a:[[80,32]],d:[[48,32]],b:[50,32],p:[[50,32,78,32]],c:[[90,28],[90,36]],t:[[80,26,'R']]}},
+ {c:'Ex. 6 · En sautant : à 5-10 m d\'un botteur expert, sauter en projetant le genou et capter en l\'air.',s:{a:[[60,32]],d:[[44,32]],b:[46,32],p:[[46,32,58,32]],r:[[66,32,60,32]]}},
+ {c:'Ex. 13 · Deux botteurs, deux attaquants qui montent : pression forte → sauter ; faible → rester sur ses pieds.',s:{a:[[78,32]],d:[[40,22],[40,42],[56,26],[56,38]],b:[42,22],p:[[42,22,76,30]],r:[[56,26,70,30],[56,38,70,34]],t:[[78,26,'R']]}}],
+S25:[
+ {c:'Ex. 1 · Un genou au sol : le porteur vient en marchant côté genou, épaule engagée, tête collée, bras serrés.',s:{a:[[44,32]],d:[[52,30]],b:[43,34],r:[[34,32,48,32]]}},
+ {c:'Ex. 5 · D\'une position stable pieds décalés : impulsion vers l\'avant pour impacter un bouclier à 1 m.',s:{d:[[46,32]],a:[[54,32]],r:[[44,32,52,32]],t:[[54,26,'bouclier']]}},
+ {c:'Ex. 9 · Arrêts sur image « Stop ! » : le défenseur est-il à l\'équilibre, en avance, en retard ?',s:{c:[[30,18],[30,46],[54,26],[54,38]],e:[[30,32]],d:[[54,32]],b:[31,32],r:[[32,32,70,22],[56,32,66,26]],t:[[66,20,'t1 t2']]}},
+ {c:'Ex. 11 · 3 contre 3 à égalité : chacun cadre son adversaire direct.',s:{a:[[30,18],[30,32],[30,46]],d:[[52,18],[52,32],[52,46]],b:[31,32],r:[[52,18,44,20],[52,32,44,32],[52,46,44,44]]}},
+ {c:'Ex. 13 · « NOIRS ! » : les noirs attaquent en profondeur, les blancs s\'alignent à plat et désignent leur vis-à-vis.',s:{a:[[24,14],[20,26],[16,38],[12,50]],d:[[40,14],[40,26],[40,38],[40,50]],e:[[28,58]],c:[[36,8],[36,56]]}}],
+S26:[
+ {c:'Ex. 1 · À genoux, aller au sol en se tournant vers le soutien, ballon immobile au niveau du nombril.',s:{a:[[46,32],[32,32]],b:[42,33],t:[[46,26,'porteur'],[32,26,'soutien']]}},
+ {c:'Ex. 7 · Par trois face à un plaqueur : pose, le 2e ramasse et sert le 3e qui s\'annonce à droite ou à gauche.',s:{a:[[48,32],[36,32],[28,40]],d:[[52,30]],b:[45,34],p:[[38,33,30,40]],r:[[28,40,60,48]],t:[[28,46,'Droite !']]}},
+ {c:'Ex. 8 · Un plaqueur et un occupant d\'espace : jouer dans l\'espace laissé libre.',s:{a:[[48,32],[36,32],[28,24]],d:[[52,30],[52,44]],b:[45,34],p:[[38,31,30,25]],r:[[28,24,62,18]]}},
+ {c:'Ex. 9 · Quatre plaqueurs successifs : pose, ramassage, passe au 3e qui repart vers le plaqueur suivant.',s:{a:[[30,32],[22,32],[18,40]],d:[[36,30],[52,40],[66,28],[80,40]],b:[28,34],r:[[18,40,48,40]]}}],
+S27:[
+ {c:'Le principe : rentrer vers l\'intérieur pour fixer le défenseur, puis ressortir très vite vers l\'extérieur.',s:{a:[[26,20]],d:[[54,30]],b:[27,20],r:[[28,20,44,34],[44,34,72,14]],t:[[44,40,'rentre'],[70,10,'sors']]}},
+ {c:'Ex. 2 · Sans ballon puis ballon à deux mains : deux cadrages-débordements entre les plots.',s:{c:[[30,20],[30,26],[50,38],[50,44],[70,20],[70,26]],a:[[16,32]],r:[[18,32,30,38],[30,38,40,20],[40,20,50,32],[50,32,62,46],[62,46,70,32],[70,32,84,20]]}},
+ {c:'Ex. 6 · Le défenseur tape au pied : l\'attaquant réceptionne, cadre puis ressort ou passe à l\'intérieur.',s:{a:[[24,32]],d:[[66,32]],b:[26,32],p:[[64,32,26,32]],r:[[26,32,46,38],[46,38,70,18],[66,32,56,34]]}},
+ {c:'Ex. 7 · 2 contre 2 : A1 fixe D1 et passe à A2 qui fait un cadrage-débordement sur D2.',s:{a:[[26,24],[22,40]],d:[[52,24],[52,40]],b:[27,24],r:[[28,24,44,26],[24,40,40,44],[40,44,70,56]],p:[[44,27,40,42]],t:[[26,19,'A1'],[22,35,'A2']]}}],
+S29:[
+ {c:'Ex. 1 · Déborder un bouclier, ballon sous le bras côté touche, raffut main ouverte et accélérer.',s:{a:[[30,40]],d:[[50,32]],b:[29,42],r:[[32,40,48,40],[50,40,74,48]],t:[[50,26,'bouclier']]}},
+ {c:'Ex. 2 · Couloir de 5 m : à l\'annonce « droite » ou « gauche », déborder, ballon à l\'opposé, raffûter.',s:{z:[[20,24,60,16]],e:[[60,14]],a:[[24,32]],d:[[50,32]],b:[25,32],r:[[26,32,44,36],[44,36,76,38]],t:[[60,8,'Gauche !']]}},
+ {c:'Ex. 6 · Raffûter quatre boucliers à la suite, sans changer de bras : gauche à l\'aller, droit au retour.',s:{d:[[30,30],[44,26],[58,30],[72,26]],a:[[18,40]],b:[17,42],r:[[20,40,30,36],[30,36,44,32],[44,32,58,36],[58,36,72,32],[72,32,86,36]]}},
+ {c:'Ex. 9 · Suivi à 5 m par un bouclier qui accélère : chasser les mains avant d\'être touché, sans perdre de vitesse.',s:{a:[[50,32]],d:[[38,32]],b:[51,32],r:[[40,32,48,32],[52,32,80,32]]}}],
+S31:[
+ {c:'Ex. 1a · Posture : en fente au-dessus du ballon posé, dos plat, un pied au-delà du partenaire au sol.',s:{a:[[46,32],[40,32]],b:[42,35],t:[[46,26,'au sol'],[38,26,'fente']]}},
+ {c:'Ex. 4 · Impacter le bouclier d\'une épaule, bras qui se referment, puis pousser et l\'emporter.',s:{a:[[42,32]],d:[[50,32]],r:[[34,32,46,32],[50,32,60,32]],z:[[38,26,0.1,12]],t:[[38,22,'barres']]}},
+ {c:'Ex. 6 · Par trois : 1 percute et va au sol, 2 impacte le bouclier et l\'emporte en enjambant son partenaire.',s:{a:[[44,32],[32,32]],d:[[50,32]],b:[43,35],r:[[32,32,48,32]],t:[[44,26,'1'],[32,26,'2']]}},
+ {c:'Ex. 11 · Trois boucliers étagés : 1 percute, 2 nettoie en prenant la jambe, 3 ramasse et repart.',s:{a:[[30,32],[24,28],[22,38]],d:[[40,32],[56,24],[70,38]],b:[28,34],r:[[22,38,52,26]],t:[[30,27,'1'],[24,23,'2'],[22,44,'3']]}},
+ {c:'Ex. 13 · À deux depuis des portes a à e : se lier avant l\'impact, têtes à l\'extérieur du bouclier.',s:{c:[[20,14],[30,8],[30,56],[20,50],[36,32]],d:[[56,32]],a:[[30,14],[30,50]],r:[[32,14,52,30],[32,50,52,34]],t:[[18,10,'a'],[30,4,'b'],[36,38,'c'],[30,62,'d'],[18,56,'e']]}}]
+};
+for(const k in SCH){const f=F.find(x=>x.id===k);if(f){f.sch=SCH[k];f.s=SCH[k][0].s}}}
+
 const LANC=[
  ['Défense réduite','On enlève un ou deux défenseurs : l\'attaque a plus d\'espace et de surnombre.','Favorable'],
  ['Défense groupée au top','Les défenseurs restent serrés jusqu\'au signal : les espaces au large s\'ouvrent.','Favorable'],
@@ -1821,6 +1906,7 @@ function pitch(s,big){
   (s.d||[]).forEach(p=>P.push(`<circle cx="${p[0]}" cy="${p[1]}" r="2.1" fill="#1e46aa" stroke="#111" stroke-width=".5"/>`));
   (s.a||[]).forEach(p=>P.push(`<circle cx="${p[0]}" cy="${p[1]}" r="2.1" fill="#d7322d" stroke="#111" stroke-width=".5"/>`));
   (s.e||[]).forEach(p=>P.push(`<circle cx="${p[0]}" cy="${p[1]}" r="2.1" fill="#f5c400" stroke="#111" stroke-width=".5"/><text x="${p[0]}" y="${p[1]+1}" font-size="2.6" text-anchor="middle" font-family="sans-serif" font-weight="700">E</text>`));
+  (s.t||[]).forEach(t=>P.push(`<text x="${t[0]}" y="${t[1]}" fill="#fff" stroke="#143d10" stroke-width=".6" paint-order="stroke" font-size="3.2" font-weight="700" text-anchor="middle" font-family="sans-serif">${esc(t[2])}</text>`));
   if(s.b)P.push(`<ellipse cx="${s.b[0]}" cy="${s.b[1]}" rx="1.5" ry="1" fill="#8a5a2b" stroke="#fff" stroke-width=".35"/>`);
   return `<svg class="pitch" viewBox="0 0 100 64" role="img" aria-label="Schéma de la situation"${big?' id="ed"':''}><defs><marker id="ar" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L6 3L0 6z" fill="#fff"/></marker><marker id="ap" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L6 3L0 6z" fill="#ffd34d"/></marker></defs>${P.join('')}</svg>`;
 }
@@ -1849,7 +1935,7 @@ function openFiche(id){
   <h3>Objectifs</h3><p style="margin:0">À la fin de la situation, le joueur doit être capable de :</p>${ul(f.obj)}
   <h3>${f.src==='skills'?'Définition et utilité':'Mise en place et lancement'}</h3><p>${esc(f.mep)}</p>
   <h3>Que dire aux joueurs</h3><div class="two"><div class="panel"><h4>${f.src==='skills'?'Opérations à réaliser':'Comportements essentiels'}</h4>${ul(f.ess)}</div><div class="panel"><h4>${f.src==='skills'?'Receveur et points clés':'Pour aller plus loin'}</h4>${ul(f.plus)}</div></div>
-  ${f.prog&&f.prog.length?`<h3>Progression d'exercices</h3><ol>${f.prog.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}${f.evo&&f.evo.length?`<h3>Évolutions</h3>${ul(f.evo)}`:''}
+  ${f.prog&&f.prog.length?`<h3>Progression d'exercices</h3><ol>${f.prog.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}${f.evo&&f.evo.length?`<h3>Évolutions</h3>${ul(f.evo)}`:''}${schFig(f)}
   <div class="why"><b>Effet recherché</b><br>${esc(f.eff)}</div>
   ${t.l?`<p><a href="${SITE}${t.l}">Lien avec nos principes de jeu : ${esc(t.n)}</a></p>`:''}
   <div class="actions"><button class="btn" data-fav="${esc(f.id)}">${favs.includes(f.id)?'★ Retirer des favoris':'☆ Favori'}</button>
@@ -1859,6 +1945,7 @@ function openFiche(id){
   ${f.mine?`<button class="btn ghost" data-edit="${esc(f.id)}">Modifier</button><button class="btn red" data-del="${esc(f.id)}">Supprimer</button>`:`<button class="btn ghost" data-dup="${esc(f.id)}">Dupliquer et adapter</button>`}</div></div>`;
   $('#sheet').classList.add('open');document.body.style.overflow='hidden';
 }
+const schFig=f=>f.sch&&f.sch.length?`<h3>Schémas des exercices</h3><div class="sgrid">${f.sch.map(x=>`<figure>${pitch(x.s)}<figcaption>${esc(x.c)}</figcaption></figure>`).join('')}</div>`:'';
 function ficheText(f){const t=thOf(f.th);const l=(h,a)=>a&&a.length?`\n${h} :\n${a.map(x=>'- '+x).join('\n')}`:'';
   return `${f.n.toUpperCase()} (${t.n} · difficulté ${f.df}/3 · ${srcLab(f)})\nJoueurs : ${f.j} · Durée : ${f.t}${l('Objectifs',f.obj)}\n\nMise en place : ${f.mep}${l('Essentiel',f.ess)}${l('Pour aller plus loin',f.plus)}${l('Évolutions',f.evo)}${l('Exercices',f.prog)}\n\nEffet recherché : ${f.eff}`}
 function closeSheet(){$('#sheet').classList.remove('open');document.body.style.overflow=''}
@@ -1938,7 +2025,7 @@ function sharePage(){const t=thOf(cur.th);let h=0;
   const blocks=cur.slots.map((s,i)=>{const d=SLOTS[i],f=byId(s.fid),m=+s.min||0;const st=h;h+=m;if(!m&&!f&&!s.note)return'';
     const ul=a=>a&&a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
     return `<section><div class="hd" style="border-color:${f?thOf(f.th).c:'#42822f'}"><span class="lt">${d[0]}</span><div><div class="tm">${st}′ → ${h}′ · ${m} min · ${esc(d[1])}</div><h2>${esc(f?f.n:d[1])}</h2>${f?`<div class="tm">${esc(thOf(f.th).n)} · ${esc(f.j)}</div>`:''}</div></div>
-    ${f?pitch(f.s).replace(/var\(--pitch\)/g,'#42822f').replace(/var\(--deep\)/g,'#2f6322')+`<h3>Mise en place</h3><p>${esc(f.mep)}</p><div class="two"><div><h3>Ce qu'on dit</h3>${ul(f.ess)}</div><div><h3>${f.evo&&f.evo.length?'Évolutions':'Exercices'}</h3>${ul(f.evo&&f.evo.length?f.evo:f.prog)}</div></div>`:''}
+    ${f?pitch(f.s).replace(/var\(--pitch\)/g,'#42822f').replace(/var\(--deep\)/g,'#2f6322')+`<h3>Mise en place</h3><p>${esc(f.mep)}</p><div class="two"><div><h3>Ce qu'on dit</h3>${ul(f.ess)}</div><div><h3>${f.evo&&f.evo.length?'Évolutions':'Exercices'}</h3>${ul(f.evo&&f.evo.length?f.evo:f.prog)}</div></div>`+(f.sch?f.sch.map(x=>`<p class="tm" style="margin:10px 0 4px">${esc(x.c)}</p>`+pitch(x.s).replace(/var\(--pitch\)/g,'#42822f').replace(/var\(--deep\)/g,'#2f6322')).join(''):''):''}
     ${s.note?`<p class="note"><b>Note :</b> ${esc(s.note)}</p>`:''}</section>`}).join('');
   return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(cur.titre||'Séance '+cur.cat)} – ${esc(cur.date)}</title>
 <style>body{margin:0;font:16px/1.5 system-ui,-apple-system,sans-serif;background:#f3f5f1;color:#18221b}header{background:#42822f;color:#fff;padding:20px 16px}header h1{margin:4px 0;font-size:30px;line-height:1.05;text-transform:uppercase}.w{max-width:760px;margin:0 auto}main{padding:8px 12px 40px}section{background:#fff;border:1px solid #d6ddd5;border-radius:10px;margin:14px 0;padding:12px;break-inside:avoid}.hd{display:flex;gap:10px;align-items:flex-start;border-left:6px solid;padding-left:10px;margin-bottom:10px}.lt{font-weight:800;font-size:22px;background:#42822f;color:#fff;border-radius:50%;min-width:38px;height:38px;display:grid;place-items:center}h2{margin:0;font-size:21px;text-transform:uppercase;line-height:1.1}h3{margin:12px 0 2px;font-size:15px;text-transform:uppercase;color:#2f6322}.tm{font-size:13.5px;color:#56635a}svg{display:block;width:100%;height:auto;border-radius:6px}ul{margin:4px 0;padding-left:1.2em}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.note{background:#eef4ea;padding:8px 10px;border-radius:6px}.meta{opacity:.95}@media(max-width:560px){.two{grid-template-columns:1fr}}</style></head><body>
