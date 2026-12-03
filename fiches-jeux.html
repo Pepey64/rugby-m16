@@ -1862,6 +1862,139 @@ for(const k in SCH){const f=F.find(x=>x.id===k);if(f){f.sch=SCH[k];f.s=SCH[k][0]
 
 const SCHI={S1:[0,1,4,9,10],S2:[1,5,8],S3:[-1,2,4],S4:[-1,6,8],S6:[-1,4],S8:[0,3,2],S13:[0,4],S15:[4,5,11,12],S16:[-1,2,11,6],S17:[1,2,5,11],S21:[0,5,2,6],S23:[0,2,5,12],S25:[0,4,8,10,12],S26:[0,6,7,8],S27:[-1,1,5,6],S29:[0,1,5,8],S31:[0,6,9,13,15]};
 for(const k in SCHI){const f=F.find(x=>x.id===k);if(f&&f.sch)f.sch.forEach((x,j)=>{x.i=SCHI[k][j];x.c=x.c.replace(/^Ex\. [0-9ab]+ · /,'')})}
+{const X=(id,i,c,s)=>{const f=F.find(x=>x.id===id);if(f){(f.sch=f.sch||[]).push({i,c,s})}};
+/* S1 passe classique */
+X('S1',2,'Quatre couples face à face : un joueur passe en profondeur à chacun en marchant, trottinant, sprintant.',{a:[[34,10],[34,24],[34,38],[34,52],[62,10],[62,24],[62,38],[62,52],[22,6]],r:[[22,6,22,58]],p:[[24,12,33,12],[24,26,33,25]],t:[[22,4,'J']]});
+X('S1',3,'Deux couloirs parallèles : passe à 7 m du piquet, épaules tournées, bassin de face, course droite.',{z:[[8,22,84,0.1],[8,42,84,0.1]],c:[[60,28],[60,48]],a:[[28,28],[22,48]],b:[29,28],r:[[30,28,70,28],[24,48,70,48]],p:[[53,29,48,46]],t:[[53,24,'7 m']]});
+X('S1',5,'Après la ligne de portes, jeu déployé dans la zone extérieure en reprenant largeur et profondeur.',{c:[[30,10],[30,18],[30,30],[30,38]],z:[[52,40,40,20]],a:[[22,14],[20,26],[18,38],[16,50]],b:[23,14],r:[[24,14,60,22],[22,26,62,34],[20,38,64,46],[18,50,66,56]],p:[[40,17,34,27],[42,30,36,40]]});
+X('S1',6,'Départ désorienté : au signal, franchir la porte, se réorienter, rentrer sa course puis envoyer en bout de ligne.',{c:[[34,14],[34,20],[34,30],[34,36],[34,46],[34,52]],a:[[24,22],[22,33],[20,44]],b:[25,22],r:[[24,22,30,16],[30,16,56,18],[22,33,30,28],[30,28,58,30],[20,44,30,40],[30,40,60,42]]});
+X('S1',7,'Chronomètre : de la prise de balle du premier à celle du dernier, profondeur conservée.',{a:[[30,12],[25,24],[20,36],[15,48]],e:[[50,58]],b:[31,12],p:[[33,13,27,23],[28,25,22,35],[23,37,17,47]],t:[[50,52,'chrono']]});
+X('S1',8,'Du désordre à l\'ordre : rasant pour soi à 10 m, les autres se replacent en profondeur.',{a:[[20,30],[16,32],[12,34],[8,36]],b:[22,30],p:[[22,30,40,30]],r:[[20,30,40,30],[16,32,34,40],[12,34,30,48],[8,36,26,56]]});
+/* S2 passe sur un pas */
+X('S2',0,'À l\'arrêt, quatre joueurs proches : faire traverser le ballon le plus vite possible (chrono).',{a:[[40,20],[42,28],[44,36],[46,44]],b:[41,20],p:[[41,22,41,26],[43,30,43,34],[45,38,45,42]]});
+X('S2',2,'Avec l\'éducateur : se lancer à 3 m d\'une ligne, présenter les mains, avoir passé avant la ligne.',{e:[[30,20]],a:[[30,36],[34,50]],z:[[48,4,0.1,56]],b:[31,20],p:[[31,22,40,34],[44,37,40,48]],r:[[32,36,46,36]],t:[[48,60,'ligne']]});
+X('S2',3,'File indienne : chacun enchaîne quatre passes sur un pas, deux allers-retours.',{a:[[24,32],[36,32],[48,32],[60,32]],b:[25,32],p:[[26,34,34,34],[38,30,46,30],[50,34,58,34]]});
+X('S2',4,'L\'avant-dernier fait une passe sur un pas au dernier ; tous contournent le plot, le nouveau premier relance.',{c:[[60,10],[60,54]],a:[[28,12],[24,24],[20,36],[16,48]],b:[21,36],p:[[22,38,17,46]],r:[[30,12,60,12],[18,48,60,52]]});
+X('S2',6,'Le bouclier choisit de presser le 2e ou le 3e porteur.',{a:[[26,12],[28,24],[28,36],[24,48]],d:[[44,30]],b:[27,12],r:[[44,30,32,26],[44,30,32,36]],t:[[48,30,'?']]});
+X('S2',7,'Portes de plots : le premier lance, les deux du milieu font une double passe sur un pas.',{c:[[44,8],[44,16],[44,20],[44,28],[44,32],[44,40],[44,44],[44,52]],a:[[30,12],[30,24],[30,36],[30,48]],b:[31,12],p:[[32,14,32,22],[32,26,32,34],[32,38,32,46]],r:[[32,12,56,12],[32,48,56,48]]});
+/* S3 croisée */
+X('S3',0,'Un ballon pour deux : chacun vise la porte opposée, croisée au milieu en marchant.',{c:[[80,14],[80,22],[80,42],[80,50]],a:[[24,18],[24,46]],b:[25,18],r:[[26,18,78,46],[26,46,78,18]],p:[[50,31,50,34]]});
+X('S3',1,'Carrés de plots : les deux joueurs se croisent au centre et échangent en croisée.',{c:[[34,16],[66,16],[34,48],[66,48]],a:[[34,16],[66,48]],b:[35,17],r:[[36,18,64,46],[64,46,36,18]],p:[[49,31,51,33]]});
+X('S3',3,'Départ en profondeur : l\'avant-dernier va chercher le dernier par une course oblique pour une croisée.',{a:[[30,12],[26,24],[22,36],[18,48]],b:[23,36],r:[[24,36,40,48],[20,48,42,34]],p:[[38,46,36,44]]});
+/* S4 redoublée */
+X('S4',0,'Un partenaire fixe porte le ballon ; l\'autre le contourne pour arriver bassin face à l\'éducateur.',{a:[[40,28],[32,24]],e:[[76,40]],b:[41,28],r:[[34,24,40,40],[40,40,72,40]]});
+X('S4',1,'Passer au partenaire fixe, le contourner, recevoir une passe à plat en cloche.',{a:[[30,24],[40,34]],b:[31,24],p:[[32,25,38,33],[42,36,50,44]],r:[[30,26,34,46],[34,46,70,46]]});
+X('S4',2,'Recevoir le ballon de l\'éducateur, passer et redoubler.',{e:[[16,24]],a:[[28,24],[34,36]],b:[17,24],p:[[18,24,26,24],[30,26,33,34],[38,36,46,46]],r:[[28,26,32,48],[32,48,64,48]]});
+X('S4',3,'Passer et redoubler trois fois dans un sens, puis trois fois dans l\'autre.',{a:[[20,32],[34,32],[48,32],[62,32]],b:[21,32],r:[[22,34,36,40],[36,40,50,40]],p:[[22,31,32,31]]});
+X('S4',4,'L\'éducateur sert, le joueur passe et redouble, rend à l\'éducateur et va au large.',{e:[[16,20]],a:[[28,22],[34,34]],b:[17,20],p:[[30,24,33,32],[40,38,22,24]],r:[[28,24,34,46],[34,46,60,54]]});
+X('S4',5,'2 contre 2 raisonné : donner et redoubler pour finir dans l\'espace libre extérieur.',{a:[[26,24],[26,38]],d:[[54,26],[54,40]],b:[27,24],p:[[28,26,27,36],[38,36,48,50]],r:[[28,38,38,36],[26,26,34,52],[34,52,72,56]]});
+X('S4',7,'Ligne d\'avantage tracée : la passe décisive de A3 doit partir avant cette ligne.',{e:[[14,30]],a:[[24,22],[22,36],[20,50]],z:[[50,4,0.1,56]],b:[25,22],p:[[26,24,23,34],[24,38,22,48],[44,48,52,56]],t:[[50,60,'ligne'],[20,56,'A3']]});
+X('S4',9,'3 contre 3 : A1 saute A2 qui redouble A3 ; A2 lit D3 pour passer ou garder.',{e:[[12,30]],a:[[22,20],[22,32],[20,44]],d:[[48,20],[48,32],[48,44]],b:[13,30],p:[[14,30,21,22],[24,22,20,42]],r:[[22,34,30,52],[30,52,60,56]],t:[[22,15,'A1'],[18,32,'A2'],[16,46,'A3']]});
+/* S6 piston */
+X('S6',0,'À genoux, chute vers l\'avant, épaules et regard vers le soutien, puis extension des bras.',{a:[[50,32],[38,32]],b:[48,32],p:[[47,32,40,32]],t:[[50,26,'à genoux']]});
+X('S6',1,'Même chose à partir de la position en fente.',{a:[[50,32],[38,32]],b:[48,32],p:[[47,32,40,32]],t:[[50,26,'en fente']]});
+X('S6',2,'Même chose à partir de la position debout.',{a:[[50,32],[38,32]],b:[48,32],p:[[47,32,40,32]],t:[[50,26,'debout']]});
+X('S6',3,'En trottinant : le premier chute et délivre une passe piston au suivant, qui garde du recul.',{a:[[52,32],[38,32]],b:[50,32],r:[[30,32,50,32],[22,32,36,32]],p:[[49,32,40,32]]});
+/* S8 percussion */
+X('S8',1,'Face à deux boucliers : alterner la percussion épaule gauche, épaule droite.',{d:[[50,26],[50,40]],a:[[34,32]],b:[33,34],r:[[36,32,47,27],[36,32,47,39]]});
+X('S8',4,'Percuter au ralenti puis enfoncer ; le percuté essaie de saisir le ballon éloigné.',{a:[[44,32]],d:[[50,32]],b:[41,36],r:[[38,32,48,32]]});
+X('S8',5,'Poussée sur un bouclier, ballon collé au flanc ; au signal, percuter le second bouclier et marquer.',{a:[[34,32]],d:[[40,32],[62,32]],b:[32,35],r:[[44,32,58,32],[64,32,88,32]],z:[[84,4,8,56]]});
+X('S8',6,'Poussée frontale sur 5 m, puis ramasser le ballon aux pieds du bouclier à 1 m de l\'en-but et marquer.',{a:[[40,32]],d:[[46,32],[78,32]],b:[75,34],r:[[50,32,72,32],[80,32,90,32]],z:[[84,4,8,56]]});
+X('S8',7,'Enchaînements imposés (pompes, saut, arrachage, plaquage…) terminés par une percussion sur bouclier.',{a:[[30,32]],d:[[66,32]],r:[[32,32,62,32]],t:[[30,26,'pompes'],[44,26,'saut'],[56,26,'ramasser']]});
+X('S8',8,'Lutte pour le ballon de l\'éducateur, puis le gagnant percute deux boucliers et marque.',{z:[[20,24,64,16]],a:[[28,30]],d:[[28,34],[50,28],[68,36]],e:[[28,48]],b:[30,32],r:[[32,30,48,28],[52,30,66,36]]});
+/* S13 percussion + libération */
+X('S13',1,'Élan modéré : percuter de bas en haut puis libérer le ballon au sol.',{a:[[40,32]],d:[[50,32]],b:[44,38],r:[[28,32,48,32]]});
+X('S13',2,'Ballon reçu de la gauche : percuter épaule gauche, aller au sol tête à droite, jambes à gauche.',{e:[[32,14]],a:[[38,32]],d:[[48,32]],b:[33,16],p:[[34,17,38,30]],r:[[38,32,46,32]],t:[[52,40,'tête'],[38,40,'jambes']]});
+X('S13',3,'Enchaînements imposés puis percussion-libération au sol sur bouclier.',{a:[[30,32]],d:[[64,32]],b:[60,38],r:[[32,32,60,32]],t:[[30,26,'pompes'],[46,26,'saut']]});
+X('S13',5,'Couloir de 5-10 m avec défenseurs : percuter, libérer, conserver avec les soutiens.',{z:[[20,22,64,20]],a:[[30,32],[22,28],[22,38]],d:[[46,32],[62,28]],b:[31,32],r:[[32,32,44,32],[24,28,42,30]]});
+/* S15 vissée courante */
+X('S15',0,'Jongler d\'une main à l\'autre, ballon vertical, avec effet rotatif.',{a:[[50,34]],b:[50,26],t:[[50,20,'main ↔ main']]});
+X('S15',1,'Ballon vertical : pousser sur les jambes et envoyer le ballon vissé le plus haut possible.',{a:[[50,40]],b:[50,28],p:[[50,36,50,12]]});
+X('S15',2,'Pouce et index de la main avant seulement : allonger la passe par transfert du poids.',{a:[[34,32],[62,32]],b:[36,32],p:[[38,32,60,32]],t:[[34,26,'jambe arrière']]});
+X('S15',3,'De profil, pied avant vers le partenaire : à 3 m, puis +1 m après 5 réussites.',{a:[[40,32],[52,32]],b:[42,32],p:[[43,32,50,32]],r:[[52,40,62,40]],t:[[46,28,'3 m']]});
+X('S15',6,'Concours de longueur par deux : amplitude, poussée de la jambe arrière, fouetté.',{a:[[20,32],[80,32]],b:[22,32],p:[[23,32,78,32]]});
+X('S15',7,'Par trois : allers-retours de plus en plus longs, de 4-5 m à 15-20 m.',{a:[[20,32],[50,32],[80,32]],b:[21,32],p:[[23,30,48,30],[52,34,78,34]]});
+X('S15',8,'Trois colonnes : les extérieurs envoient au joueur du milieu ; on recule pour exiger la rotation du bassin.',{a:[[20,32],[50,32],[80,32],[20,40],[80,40]],b:[21,32],p:[[23,32,48,32],[78,32,52,32]]});
+X('S15',9,'« Papillon » de plots : vagues de quatre en passes vissées, main droite puis gauche.',{e:[[50,32]],c:[[30,12],[70,12],[30,52],[70,52]],a:[[26,16],[22,26],[18,36],[14,46]],b:[27,16],p:[[28,18,23,24],[24,28,19,34],[20,38,15,44]]});
+X('S15',10,'Départ de la touche : investir l\'espace, redresser et jouer en déployé ; le dernier fait rouler au pied vers le relayeur.',{z:[[8,62,84,0.1]],e:[[50,10]],a:[[30,58],[40,58],[50,58],[60,58]],r:[[30,58,30,30],[40,58,38,36],[50,58,46,42],[60,58,54,48]],p:[[31,32,37,35]]});
+/* S16 vissée du sol */
+X('S16',1,'Concours de longueur par deux, en exagérant la flexion de la jambe arrière.',{e:[[20,32]],a:[[80,32]],b:[22,34],p:[[24,33,78,32]]});
+X('S16',3,'Perte d\'équilibre sur un bouclier au sol, se rééquilibrer et passer à droite puis à gauche.',{z:[[44,28,8,8]],e:[[48,32]],a:[[66,18],[66,46]],b:[52,32],p:[[54,31,64,20],[54,33,64,44]]});
+X('S16',4,'Le ballon roule entre les jambes du 9 : se replacer, pied arrière près du ballon, servir à gauche puis à droite.',{e:[[44,32]],a:[[64,18],[64,46],[34,32]],b:[48,32],p:[[50,31,62,20],[50,33,62,44]],r:[[36,32,44,32]],t:[[44,26,'9']]});
+X('S16',5,'Chronomètre : de la saisie du ballon à la réception par un partenaire fixe à 10-20 m.',{e:[[30,32]],a:[[66,32]],b:[32,34],p:[[34,33,64,32]],t:[[48,28,'10 à 20 m']]});
+X('S16',7,'Quatre passes vissées en avançant, trois en reculant ; main gauche à l\'aller, droite au retour.',{e:[[30,40]],a:[[56,20]],b:[30,40],r:[[30,40,56,40],[56,40,40,40]],p:[[34,38,54,22]]});
+X('S16',8,'Quatre contre trois : placage, ballon posé, le joueur libre annonce où il veut recevoir.',{a:[[36,32],[26,40],[28,22],[22,50]],d:[[42,32],[58,24],[66,44]],e:[[30,36]],b:[34,34],p:[[32,36,27,24]],t:[[28,17,'Ici !']]});
+X('S16',9,'Carré de plots de couleurs : toucher la série annoncée, puis expédier au loin le ballon roulé par l\'éducateur.',{c:[[40,22],[56,22],[40,40],[56,40]],e:[[48,10]],a:[[48,31],[82,44]],b:[50,34],p:[[52,34,80,43]],t:[[48,6,'rouge, bleu, vert']]});
+X('S16',10,'Placage, le relayeur récupère ; selon le signe de l\'éducateur, passe à hauteur au soutien axial ou vissée au 10.',{a:[[40,32],[30,24],[26,48]],d:[[46,32]],e:[[34,36],[60,10]],b:[36,36],p:[[33,38,28,46]],t:[[26,54,'10'],[30,19,'axial']]});
+X('S16',12,'Deux aires de 2 contre 2 : A1 joue avec A2 qui passe par le sol, le 9 renvoie à l\'opposé.',{z:[[50,4,0.1,56]],a:[[30,18],[24,26],[70,18],[76,26]],d:[[36,12],[40,22],[64,12],[60,22]],e:[[50,40]],b:[50,40],p:[[48,38,32,22],[52,38,68,22]],t:[[50,46,'9']]});
+X('S16',13,'Ballon serré entre deux boucliers : le 9 le talonne, replace ses appuis et passe au large.',{z:[[42,24,6,6],[42,34,6,6]],e:[[38,32]],a:[[66,48]],b:[44,32],p:[[42,33,64,46]],t:[[38,26,'9']]});
+/* S17 rasant */
+X('S17',0,'À l\'arrêt : lâcher et frapper de l\'intérieur du pied pour que le ballon s\'arrête sur une ligne.',{a:[[30,32]],z:[[60,4,0.1,56]],b:[32,32],p:[[32,32,60,32]]});
+X('S17',3,'Trois minutes : faire passer le ballon le plus de fois possible dans une porte à 10 m.',{a:[[30,32],[70,32]],c:[[50,29],[50,35]],b:[32,32],p:[[32,32,68,32]],t:[[50,25,'10 m']]});
+X('S17',4,'Seul : recevoir, accélérer, rasant pour soi dans l\'en-but et aplatir.',{e:[[40,14]],a:[[46,32]],b:[41,16],p:[[42,18,46,30],[50,32,88,32]],r:[[48,32,88,34]],z:[[84,4,8,56]]});
+X('S17',6,'Face à l\'éducateur qui gêne : grand pont rasant, puis plonger pour marquer.',{a:[[50,32]],e:[[66,32]],b:[52,32],p:[[52,32,88,30]],r:[[50,34,62,42],[62,42,88,34]],z:[[84,4,8,56]]});
+X('S17',7,'Duel : deux portes côte à côte, celui qui reçoit joue au pied pour lui et aplatit avant l\'autre.',{c:[[50,20],[50,26],[50,38],[50,44]],a:[[40,23]],d:[[40,41]],e:[[30,32]],b:[42,23],p:[[44,23,88,26]],r:[[42,41,86,30]],z:[[84,4,8,56]]});
+X('S17',8,'Côte à côte : passes au pied avec le pied du côté du partenaire, de la marche au sprint.',{a:[[24,26],[24,38]],b:[26,26],r:[[24,26,74,26],[24,38,74,38]],p:[[30,27,46,37],[52,37,66,27]]});
+X('S17',9,'L\'éducateur annonce l\'intervalle ; le partenaire part derrière le botteur et rattrape le rasant.',{e:[[50,8]],c:[[50,24],[50,40]],a:[[30,32],[22,40]],b:[31,32],p:[[34,32,70,36]],r:[[22,40,70,38]]});
+X('S17',10,'Suivi à 2 m, le partenaire s\'annonce à droite ou à gauche : rasant du bon côté.',{a:[[40,32],[34,32]],b:[41,32],p:[[42,32,74,44]],r:[[34,32,72,46]],t:[[34,26,'Droite !']]});
+/* S21 lobe */
+X('S21',1,'Face à face à 5-15 m : passe en lobe, le partenaire attrape sans bouger un pied.',{a:[[30,32],[66,32]],b:[32,32],p:[[32,32,64,32]],t:[[48,28,'5 à 15 m']]});
+X('S21',3,'Seul : se faire une passe au pied pour soi, des deux pieds, de la marche au sprint.',{a:[[30,32]],b:[32,32],p:[[32,32,60,32]],r:[[30,34,60,34]]});
+X('S21',4,'Taper par-dessus la barre transversale et rattraper le ballon avant le rebond.',{z:[[50,24,0.1,16]],a:[[40,32]],b:[42,32],p:[[42,32,62,32]],r:[[40,34,62,34]],t:[[50,20,'barre']]});
+/* S23 ballon haut */
+X('S23',1,'Entre les 10 et les 22 m : capter à la suite les ballons bottés et les passer aux joueurs de l\'en-but.',{z:[[84,4,8,56]],a:[[88,14],[88,26],[88,38],[88,50],[66,32]],b:[88,14],p:[[86,16,68,30],[64,32,86,38]],t:[[66,26,'R']]});
+X('S23',3,'Demi de mêlée et ouvreur : dix chandelles excentrées, le réceptionneur repart sous les poteaux.',{z:[[84,4,8,56]],c:[[90,28],[90,36]],e:[[44,32],[50,40]],a:[[80,32]],b:[52,40],p:[[52,40,74,18],[50,38,74,50]],r:[[80,32,74,20]]});
+X('S23',4,'Yeux fermés, un tour sur soi, puis le botteur tape en zone A, B, C ou D.',{a:[[70,32]],d:[[40,32]],z:[[60,10,8,8],[78,10,8,8],[60,46,8,8],[78,46,8,8]],b:[42,32],t:[[64,22,'A'],[82,22,'B'],[64,44,'C'],[82,44,'D']]});
+X('S23',6,'Sous les poteaux : coup de pied haut qui oblige à se déplacer de 5-10 m et capter en sautant.',{z:[[84,4,8,56]],a:[[80,32]],d:[[46,32]],b:[48,32],p:[[48,32,74,20]],r:[[80,32,74,22]]});
+X('S23',7,'Par deux : capter en sautant, rendre au pied à B, faire le tour du plot.',{a:[[70,32]],d:[[36,32]],c:[[82,32]],b:[38,32],p:[[38,32,68,30],[68,34,38,34]],r:[[72,34,82,36],[82,36,72,30]],t:[[36,26,'B']]});
+X('S23',8,'Ballon posé sur deux boucliers tenus en hauteur : élan de 5 m et saut vertical pour l\'attraper.',{d:[[56,28],[56,36]],a:[[40,32]],b:[56,32],r:[[42,32,54,32]],t:[[48,26,'5 m']]});
+X('S23',9,'L\'éducateur envoie au-dessus des boucliers : sauter, capter en l\'air et passer entre, genou en avant.',{d:[[56,26],[56,38]],e:[[70,32]],a:[[40,32]],b:[68,32],p:[[68,32,56,32]],r:[[42,32,60,32]]});
+X('S23',10,'Sous les poteaux, deux partenaires montent ou non : sans pression rester au sol, avec pression sauter.',{z:[[84,4,8,56]],a:[[80,32]],d:[[66,22],[66,42],[40,32]],b:[42,32],p:[[42,32,78,32]],r:[[66,22,74,28],[66,42,74,36]]});
+X('S23',11,'Quatre joueurs en déployé, le dernier tape un coup de pied de recentrage ; disputé ou non ?',{a:[[30,14],[26,24],[22,34],[18,44],[76,30]],d:[[60,22],[60,40]],b:[19,44],p:[[20,44,72,30]],r:[[60,22,70,28]]});
+/* S25 placage */
+X('S25',1,'Accroupi, le plaqueur indique au porteur de quel côté passer pour anticiper la tête.',{a:[[40,32]],d:[[52,32]],b:[39,34],r:[[32,32,48,30]],t:[[52,26,'côté !']]});
+X('S25',2,'Accroupi : le porteur choisit son côté au hasard après être passé entre deux plots.',{c:[[34,28],[34,36]],a:[[24,32]],d:[[52,32]],b:[25,32],r:[[26,32,48,28]],t:[[52,38,'?']]});
+X('S25',3,'Pieds décalés, bras dans le dos : bondir pour impacter à l\'épaule un bouclier à 50 cm.',{d:[[48,32]],a:[[54,32]],r:[[46,32,52,32]],t:[[50,26,'50 cm']]});
+X('S25',5,'De la position en fente, plaquer un porteur qui arrive face à soi, de plus en plus vite.',{a:[[34,32]],d:[[50,32]],b:[35,32],r:[[22,32,46,32]]});
+X('S25',6,'Roulade avant, puis plaquer en se relevant un joueur immobile.',{d:[[30,32]],a:[[54,32]],r:[[32,32,40,32],[42,32,52,32]],t:[[36,26,'roulade']]});
+X('S25',7,'Roulade avant élevée au-dessus d\'un bouclier, puis plaquer un joueur immobile.',{z:[[38,28,4,8]],d:[[28,32]],a:[[56,32]],r:[[30,32,46,32],[46,32,54,32]]});
+X('S25',9,'1 contre 1 réel : l\'éducateur fait analyser le cadrage du défenseur à chaque attaque.',{a:[[24,32]],d:[[56,32]],e:[[40,54]],b:[25,32],r:[[26,32,46,38],[46,38,70,24],[56,32,52,30]]});
+X('S25',11,'Lutte pour le ballon, course vers une 2e zone ; l\'attaquant nommé se lance, l\'autre cadre à l\'arrêt.',{a:[[24,30]],d:[[24,34],[60,32]],e:[[40,10]],b:[26,32],r:[[26,30,44,30],[28,34,58,32]],t:[[40,6,'Max !']]});
+X('S25',13,'Dos à dos au départ : le défenseur construit son cadrage sur l\'attaquant qui reçoit du relayeur.',{a:[[44,30]],d:[[48,34]],e:[[22,22]],b:[23,22],r:[[44,30,30,18],[30,18,60,30],[48,34,56,36]],p:[[24,22,30,18]]});
+X('S25',14,'Après le tour d\'un poteau, quatre défenseurs cadrent quatre attaquants qui se mettent à plat.',{a:[[30,14],[30,26],[30,38],[30,50]],d:[[60,14],[60,26],[60,38],[60,50]],c:[[50,4]],r:[[60,14,52,16],[60,26,52,26],[60,38,52,38],[60,50,52,48]]});
+/* S26 pose */
+X('S26',1,'Même exercice à partir de la position en fente.',{a:[[46,32],[32,32]],b:[42,33],t:[[46,26,'en fente']]});
+X('S26',2,'Même exercice à partir de la position debout.',{a:[[46,32],[32,32]],b:[42,33],t:[[46,26,'debout']]});
+X('S26',3,'Allongé sur le dos : roulade longitudinale puis pose du ballon vers le partenaire.',{a:[[48,32],[32,32]],b:[44,34],r:[[52,28,48,32]],t:[[50,24,'roulade']]});
+X('S26',4,'En marchant à deux : passage au sol, pose ; le suivant ramasse et tombe à son tour.',{a:[[36,32],[24,32]],b:[34,34],r:[[24,32,34,32],[38,32,56,32]]});
+X('S26',5,'Cinq à la queue leu leu : passage au sol, pose, ramassage, en continu.',{a:[[60,32],[50,32],[40,32],[30,32],[20,32]],b:[58,34],r:[[50,32,58,32]]});
+/* S27 cadrage-débordement */
+X('S27',0,'Sans ballon : rentrer vite vers l\'intérieur, ressortir très vite sans sauter.',{c:[[50,30],[50,36]],a:[[24,24]],r:[[26,24,46,34],[46,34,74,16]],t:[[70,12,'sors']]});
+X('S27',2,'Ballon reçu en course droite : rentrer vers les plots puis ressortir pour marquer.',{e:[[18,40]],c:[[54,32],[54,38]],a:[[26,22]],b:[19,40],p:[[20,38,26,24]],r:[[28,22,48,34],[48,34,76,16]]});
+X('S27',3,'Rentrer avant d\'avoir le ballon en sollicitant la passe, ressortir à la prise.',{e:[[18,44]],c:[[54,32],[54,38]],a:[[26,22]],b:[19,44],r:[[28,22,40,32],[40,32,74,16]],p:[[20,42,38,32]]});
+X('S27',4,'Tester les trois modalités face au défenseur ; s\'il se met en avance, passer à son intérieur.',{a:[[24,22]],d:[[56,30]],b:[25,22],r:[[26,22,46,32],[46,32,74,14],[46,32,70,46]],t:[[74,10,'dehors'],[70,52,'dedans']]});
+X('S27',7,'3 contre 3 : prendre un intervalle par cadrage-débordement, seul ou avec un partenaire.',{a:[[26,16],[24,30],[22,44]],d:[[52,18],[52,32],[52,46]],b:[25,30],r:[[26,30,42,36],[42,36,68,22]],p:[[26,18,25,28]]});
+/* S29 raffut */
+X('S29',2,'Le long de la touche : raffûter par piston main ouverte un défenseur fléchi, bras dans le dos.',{z:[[8,8,84,0.1]],a:[[30,14]],d:[[50,20]],b:[29,16],r:[[32,14,48,14],[52,14,80,14]]});
+X('S29',3,'Couloir de 5 m : le défenseur vient fléchi ; au signal, ballon à l\'opposé et raffut en accélérant.',{z:[[20,24,60,16]],e:[[62,14]],a:[[26,32]],d:[[54,32]],b:[27,32],r:[[28,32,46,36],[46,36,78,38],[54,32,48,32]],t:[[62,8,'Droite !']]});
+X('S29',4,'Déborder un défenseur bras croisés qui pousse vers la touche, raffûter, filer vers l\'en-but.',{z:[[8,8,84,0.1]],a:[[30,18]],d:[[44,28]],b:[29,16],r:[[32,18,54,14],[54,14,88,14],[44,28,48,20]]});
+X('S29',6,'Quatre défenseurs bras croisés, un par zone : marquer sans sortir du couloir, changer de bras si besoin.',{z:[[14,24,72,16],[32,24,0.1,16],[50,24,0.1,16],[68,24,0.1,16]],d:[[24,30],[42,34],[60,30],[78,34]],a:[[12,32]],b:[13,32],r:[[14,32,24,36],[24,36,42,28],[42,28,60,36],[60,36,78,28],[78,28,90,32]]});
+X('S29',7,'Quatre joueurs à 3-4 m, chacun choisit sa posture : viser le dos ou les bras croisés.',{d:[[30,30],[44,36],[58,28],[72,34]],a:[[18,32]],b:[17,34],r:[[20,32,30,34],[30,34,44,32],[44,32,58,32],[58,32,72,30],[72,30,86,32]],t:[[30,24,'dos'],[44,42,'bras'],[58,22,'dos'],[72,40,'bras']]});
+/* S31 ruck */
+X('S31',1,'Passer sous des barres tenues par deux aides : jambes fléchies, dos plat, regard horizontal.',{a:[[46,32],[34,32]],e:[[42,22],[42,42]],z:[[42,22,0.1,20]],b:[44,35],r:[[28,32,46,32]],t:[[42,18,'barre']]});
+X('S31',2,'Percuter le bouclier de bas en haut d\'une épaule, de face, et rester sans être emporté.',{a:[[44,32]],d:[[50,32]],r:[[34,32,48,32]]});
+X('S31',3,'Comme 2a, en passant sous les barres.',{a:[[44,32]],d:[[52,32]],z:[[42,24,0.1,16]],r:[[32,32,50,32]],t:[[42,20,'barre']]});
+X('S31',4,'Comme précédemment, en enjambant un bouclier posé au sol avec un ballon.',{z:[[42,28,6,8]],a:[[34,32]],d:[[56,32]],b:[45,34],r:[[36,32,54,32]]});
+X('S31',5,'Comme 3a, en passant sous les barres.',{z:[[42,28,6,8],[40,22,0.1,20]],a:[[30,32]],d:[[56,32]],b:[45,34],r:[[32,32,54,32]]});
+X('S31',7,'Comme 4a, sous des barres qui forcent la flexion à l\'approche et pendant la poussée.',{z:[[40,22,0.1,20],[52,22,0.1,20]],a:[[34,32]],d:[[50,32]],r:[[36,32,48,32],[50,32,60,32]]});
+X('S31',8,'Enjamber un bouclier et un ballon, impacter, pousser ; puis avec les barres.',{z:[[38,28,6,8]],a:[[28,32]],d:[[52,32]],b:[41,34],r:[[30,32,50,32],[52,32,62,32]]});
+X('S31',10,'Par trois : l\'opposant enjambe le joueur au sol ; le troisième saisit sa jambe avancée et la soulève.',{a:[[46,32],[34,32]],d:[[50,30]],b:[44,35],r:[[30,32,46,30]],t:[[34,26,'la jambe !']]});
+X('S31',11,'Collision de deux adversaires au-dessus du joueur au sol : le rouge enjambe, le bleu nettoie.',{a:[[48,32],[40,32]],d:[[56,32]],b:[46,35],r:[[34,32,48,32],[64,32,54,32]]});
+X('S31',12,'Percuter le bouclier, poser ; l\'opposant enjambe bas ; le soutien impacte et repousse en prenant la jambe.',{a:[[44,32],[30,32]],d:[[50,32]],b:[42,35],r:[[30,32,48,32]],t:[[44,26,'1'],[30,26,'soutien']]});
+X('S31',14,'Par deux depuis l\'axe : se lier avant l\'impact, têtes à l\'extérieur, repousser sur 1 à 2 m.',{a:[[40,28],[40,36]],d:[[54,32]],c:[[24,32]],r:[[26,32,50,30],[26,32,50,34]],t:[[60,32,'1-2 m']]});
+X('S31',16,'Deux boucliers, cible annoncée au dernier moment : se retrouver et se lier avant le nettoyage.',{d:[[60,22],[60,42]],e:[[76,32]],c:[[22,14],[22,50],[30,32]],a:[[30,20],[30,44]],r:[[32,20,56,24],[32,44,56,26]],t:[[76,26,'Gauche !']]});
+}
+
 const LANC=[
  ['Défense réduite','On enlève un ou deux défenseurs : l\'attaque a plus d\'espace et de surnombre.','Favorable'],
  ['Défense groupée au top','Les défenseurs restent serrés jusqu\'au signal : les espaces au large s\'ouvrent.','Favorable'],
