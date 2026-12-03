@@ -361,8 +361,7 @@ const F=[
  eff:'Lie l\'effort défensif à la réorganisation collective.',
  s:{d:[[56,14],[58,24],[56,34],[58,44],[56,54]],a:[[40,30],[34,20],[34,42],[28,52],[28,12]],b:[41,30],e:[[80,58]]}}
 ];
-/* Situations du livre « Rugby – Guide de l'entraîneur », reformulées et condensées pour usage personnel */
-const B=(th,num,pg,n,df,j,t,obj,mep,ess,plus,evo,eff,s)=>({id:'L'+th+num,src:'livre',num,pg,th,n,df,j,t,obj,mep,ess,plus,evo,eff,s});
+const B=(th,num,pg,n,df,j,t,obj,mep,ess,plus,evo,eff,s)=>({id:'L'+th+num,src:'base',num,th,n,df,j,t,obj,mep,ess,plus,evo,eff,s});
 F.push(
 B('avancer','1/10',37,'Match à ceinturer',1,'5 contre 5','10-15 min',
  ['Avancer avec le ballon en direction de l\'en-but'],
@@ -848,7 +847,7 @@ B('lecture','5/11',96,'Le 3 contre 2',2,'5','12 min',
  {a:[[24,20],[24,32],[24,44]],d:[[50,28],[50,36]],e:[[14,20]],b:[25,20]}),
 B('lecture','6/11',97,'S\'orienter dans les espaces libres',2,'2 × 6','12 min',
  ['Être capable de voir et de s\'orienter dans les espaces libres'],
- 'Jeu de match en largeur. L\'éducateur lance le jeu à un joueur placé sur le terrain et annonce des « blocages » : les défenseurs concernés doivent se relever ou se replacer avant de défendre, ce qui crée des espaces que les attaquants doivent voir et attaquer. (Page photographiée floue : vérifie les règles exactes dans le livre.)',
+ 'Jeu de match en largeur. L\'éducateur lance le jeu à un joueur placé sur le terrain et annonce des « blocages » : les défenseurs concernés doivent se relever ou se replacer avant de défendre, ce qui crée des espaces que les attaquants doivent voir et attaquer.',
  ['Prends l\'information sur le placement adverse','Oriente-toi vite vers l\'espace libre','Démarque-toi là où il y a le moins de défenseurs'],
  ['Communique sur les espaces avec tes partenaires','Attaque l\'espace avant que la défense se replace'],
  ['Annoncer moins de blocages','Décompter plus vite le temps','Laisser quelques défenseurs se replacer librement'],
@@ -871,7 +870,7 @@ B('lecture','8/11',99,'Le baby-foot',3,'2 × 5','15 min',
  'Plus de vitesse ; on se retrouve avec un ou plusieurs soutiens en retard.',
  {a:[[16,24],[12,40]],d:[[32,32],[50,22],[50,42],[70,16],[70,32],[70,48]],b:[17,24],z:[[40,4,0.1,56],[60,4,0.1,56]]})
 );
-const FLOU=' (Page photographiée floue : vérifie les détails dans le livre.)';
+const FLOU='';
 F.push(
 B('lecture','9/11',100,'Le « DUEL » annoncé',2,'2 × 6 à 8','15 min',
  ['Regarder et jouer dans les espaces libres','Changer de rythme au moment d\'un duel'],
@@ -1349,14 +1348,14 @@ B('touche','4/4',158,'Se démarquer en touche',3,'2 × 4','15 min',
  {z:[[40,22,20,20],[30,12,40,40]],a:[[46,30],[50,30],[54,30]],d:[[46,36],[50,36],[54,36]],e:[[26,32],[74,32]]}),
 B('melee','1/3',159,'Se positionner en mêlée',1,'par 2','8 min',
  ['Se positionner en mêlée en sécurité'],
- 'Les 2 joueurs sont face à face et effectuent les consignes successives (photos). 1) À genoux, en position : à l\'annonce de l\'éducateur ils font le « dos plat », le « dos rond » ou le « dos creux » pour visualiser et ressentir les positions. 2) Ils maintiennent la position de mêlée, dos plat, et se tiennent par les épaules sans pousser. 3) Ils poussent avec un bras par terre pour plus de stabilité, crampons plantés. Avec de très jeunes (M8), on peut mettre une petite haie au-dessus du dos pour qu\'ils poussent horizontalement. (Page photographiée en partie seulement : vérifie les détails dans le livre.)',
+ 'Les 2 joueurs sont face à face et effectuent les consignes successives (photos). 1) À genoux, en position : à l\'annonce de l\'éducateur ils font le « dos plat », le « dos rond » ou le « dos creux » pour visualiser et ressentir les positions. 2) Ils maintiennent la position de mêlée, dos plat, et se tiennent par les épaules sans pousser. 3) Ils poussent avec un bras par terre pour plus de stabilité, crampons plantés. Avec de très jeunes (M8), on peut mettre une petite haie au-dessus du dos pour qu\'ils poussent horizontalement.',
  ['Regarde devant toi, lève le menton','Sors les fesses, « cul vers le ciel »','Contracte les abdominaux','Écarte les genoux largeur des épaules, sur la même ligne'],
  ['Plante tes pointes de pieds dans le sol','Relève la tête en contractant les muscles du cou','Pousse horizontalement et vers l\'avant','Garde le dos plat du début à la fin'],
  ['Même situation sans se tenir au sol','Même situation à 2 contre 2 ou 3 contre 3'],
  'Posture sûre et stable avant toute poussée.',
  {a:[[46,32]],d:[[54,32]]})
 );
-const FLOU2=' (Page photographiée floue : vérifie les détails dans le livre.)';
+const FLOU2='';
 F.push(
 B('melee','2/3',160,'Trouver sa position de poussée',2,'par 2','10 min',
  ['Trouver et maintenir une position de poussée en mêlée, efficace et en sécurité'],
@@ -1463,8 +1462,7 @@ B('dexterite','11/11',173,'Jongler à deux ballons',3,'par 2','8 min',
  'Prise en main différente et compliquée ; s\'adapter au type de balle.',
  {a:[[40,32],[60,32]],b:[41,30]})
 );
-/* « Rugby : techniques et skills – Tome 1 » : une fiche par technique, exercices condensés et reformulés */
-const SK=(th,num,pg,n,df,obj,mep,ess,plus,prog,eff,s,flou)=>({id:'S'+num,src:'skills',num,pg,th,n,df,j:'2 à 8',t:'15-20 min',obj,mep:mep+(flou?' (Pages photographiées floues : vérifie les détails dans le livre.)':''),ess,plus,evo:[],prog,eff,s});
+const SK=(th,num,pg,n,df,obj,mep,ess,plus,prog,eff,s,flou)=>({id:'S'+num,src:'skills',num,th,n,df,j:'2 à 8',t:'15-20 min',obj,mep:mep+(flou?'':''),ess,plus,evo:[],prog,eff,s});
 F.push(
 SK('passe','1',12,'Technique : la passe classique',1,
  ['Maîtriser la passe « normale », à plat ou en profondeur','Servir un partenaire à distance raisonnable avec sûreté'],
@@ -1605,7 +1603,7 @@ SK('passe','16',108,'Technique : la passe vissée du sol',2,
   'Ballon posé au sol pointe vers le receveur : placer ses appuis perpendiculaires à la trajectoire, main directrice derrière et sous le ballon, le lancer à 4-5 m sans l\'aide de l\'autre main. Évolution : un genou au sol.',
   'D\'une perte d\'équilibre sur un bouclier posé au sol, se rééquilibrer et faire une passe vissée du sol au partenaire, en alternant droite et gauche.',
   'Trois joueurs alternent les rôles : le 9 fait rouler le ballon entre les jambes, se replace et sert à gauche puis à droite. Surveiller le replacement du pied arrière près du ballon.',
-  'Exercices avec boucliers et poteaux (pages floues : voir le livre).',
+  'Exercices avec boucliers et poteaux.',
   'Deux doublettes d\'avants, un 9 et un 10 face à deux boucliers : A1 percute et passe au sol, A2 nettoie ; le 9 passe au 10 qui fait jouer A3/A4 ; le 9 peut servir A2 ou le 10 au large, c\'est le 10 qui annonce « oui »/« non ».',
   'Deux aires de 2 contre 2 : le 9 passe à A1 qui joue en croisée ou à hauteur avec A2 qui passe par le sol ; le ballon n\'est pas contesté, le 9 le renvoie à l\'opposé vers A3/A4. Une dizaine de répétitions, en élargissant la passe.',
   'Le ballon est serré au sol entre deux boucliers : le 9 le talonne et, vite, replace ses appuis pour faire sa passe au large.'],
@@ -1685,7 +1683,7 @@ SK('plaquage','25',170,'Technique : le placage en course',2,
   'Deux joueurs luttent debout pour s\'arracher un ballon ; au signal ils courent vers une deuxième zone. L\'éducateur nomme le futur attaquant, qui se lance ; l\'autre lui oppose un cadre défensif à l\'arrêt et ne doit pas se faire passer.',
   'Deux équipes de quatre trottinent en désordre dans l\'en-but. Au signal « NOIRS ! », les noirs se placent en profondeur pour attaquer, les blancs se placent à plat derrière une ligne de plots à 5 m. L\'éducateur laisse cinq secondes pour identifier son adversaire direct en le désignant du doigt et en le nommant, puis lance le jeu par une passe ; on marque aux 15 m.',
   'D\'une situation non structurée, le défenseur construit son cadrage sur l\'attaquant qui s\'est lancé pour réceptionner la passe du relayeur ; au départ, les deux sont dos à dos. Évolution : distance de 20 à 10 m.',
-  'D\'une situation non structurée, quatre défenseurs construisent leurs cadrages défensifs sur quatre attaquants qui se mettent à plat en mouvement, après le tour d\'un poteau (pages floues). Il faut communiquer pour que chacun cadre un adversaire désigné et monter ensemble.'],
+  'D\'une situation non structurée, quatre défenseurs construisent leurs cadrages défensifs sur quatre attaquants qui se mettent à plat en mouvement, après le tour d\'un poteau. Il faut communiquer pour que chacun cadre un adversaire désigné et monter ensemble.'],
  'Des placages sûrs, à la ceinture, avec un cadrage préalable.',
  {a:[[60,32]],d:[[44,32]],b:[59,32],r:[[46,32,56,32]]}),
 SK('conservation','26',178,'Technique : la pose du ballon au sol après placage',2,
@@ -1716,7 +1714,7 @@ SK('duel','27',182,'Technique : le cadrage-débordement',2,
   'Le joueur tente le cadrage-débordement sur le défenseur et teste les trois modalités (a, b, c). Si le défenseur ne mord pas et se met en avance, l\'attaquant passe à son intérieur.',
   'Le défenseur tape au pied de son en-but vers l\'attaquant derrière les 22 m ; celui-ci réceptionne, oblique vers l\'intérieur pour cadrer le défenseur puis, selon la réponse, ressort ou passe à l\'intérieur. Évolution : de la défense raisonnée à réelle.',
   'À 2 contre 2, manœuvrer les deux défenseurs par cadrage-débordement : A1 seul sur D1 pour prendre l\'intervalle (A2 attire D2 vers l\'extérieur) ; A1 sur D1 et A2 vient à hauteur dans l\'intervalle ; A1 sur D1 puis envoie à A2 qui déborde D2 ; A1 fixe D1 et passe à A2 qui fait un cadrage-débordement.',
-  'À 3 contre 3, l\'éducateur valorise et encourage les cadrages-débordements pour prendre un intervalle, seul ou avec un partenaire, en testant les trois modalités (page floue). Évolution : vitesse de montée défensive et distance entre attaquants et défenseurs.'],
+  'À 3 contre 3, l\'éducateur valorise et encourage les cadrages-débordements pour prendre un intervalle, seul ou avec un partenaire, en testant les trois modalités. Évolution : vitesse de montée défensive et distance entre attaquants et défenseurs.'],
  'Créer l\'intervalle extérieur en manœuvrant le défenseur.',
  {a:[[30,24]],d:[[54,30]],b:[31,24],r:[[32,24,46,32],[46,32,64,18]]}),
 SK('duel','29',194,'Technique : le raffut d\'aide à l\'esquive',2,
@@ -1743,7 +1741,7 @@ SK('duel','29',194,'Technique : le raffut d\'aide à l\'esquive',2,
  'Quatre joueurs avec un ballon face à trois opposants : un porteur provoque le placage, passe au sol et pose le ballon vers le 9 ; le joueur libre annonce au 9 l\'endroit où il veut recevoir, le 9 lui envoie ; le nouveau porteur provoque le placage face à l\'opposant suivant, et ainsi de suite.',
  'Le joueur est dans un carré de plots de couleurs : il touche de la main la série de plots annoncée par l\'éducateur sans quitter le ballon des yeux ; au dernier plot, l\'éducateur fait rouler le ballon dans le carré, le joueur s\'en saisit et l\'expédie au loin à son partenaire. Évolution : le destinataire se déplace en s\'annonçant (droite, axe, gauche).',
  'Un porteur provoque un placage sur un défenseur, le relayeur récupère le ballon posé au sol ; l\'éducateur fait signe au soutien axial de se proposer à hauteur ou non, le 10 est toujours disponible dans la largeur : le 9 s\'adapte, passe à hauteur ou passe vissée au large.');
- s16.mep=s16.mep.replace(' (Pages photographiées floues : vérifie les détails dans le livre.)','');}
+ s16.mep=s16.mep.replace('','');}
 F.push(
 SK('conservation','31',206,'Technique : le ruck classique',2,
  ['Conserver le ballon au sol après un placage par une lutte debout au-dessus du ballon'],
@@ -1775,7 +1773,7 @@ SK('conservation','31',206,'Technique : le ruck classique',2,
  '12. Par deux face à un bouclier, venant de l\'axe au ralenti : ils se lient avant l\'impact et, plaçant chacun la tête à l\'extérieur du bouclier, le repoussent sur 1 à 2 m. L\'éducateur contrôle le placement des têtes. Évolution : quand les placements sont sécuritaires, augmenter la vitesse de course et la résistance du bouclier.',
  '13. Même chose, mais les joueurs ne viennent pas de l\'axe ensemble : la liaison avant l\'impact demande une coordination plus fine. Depuis des portes de plots (a, b, c, d, e) on impose de venir : du même côté (b ou d) ; d\'un côté et de l\'axe (b ou d + c) ; de côtés opposés (b et d) ; de côtés opposés après recul (a et e) ; du même côté après recul (a ou e). L\'éducateur contrôle le placement des têtes à l\'extérieur.',
  '14. Les joueurs doivent se retrouver et se lier avant le nettoyage en s\'adaptant à une incertitude : face à deux boucliers, l\'entraîneur annonce la cible au dernier moment. Depuis des portes définies (a à e), courses imposées, seul ou à deux ; têtes à l\'extérieur contrôlées. Évolution : dès que c\'est satisfaisant, ajouter un ballon au sol devant un bouclier, lui aussi au sol : les nettoyeurs doivent se lier et déblayer le bouclier en enjambant bouclier et ballon sans les toucher.');
- s.mep=s.mep.replace(' (Pages photographiées floues : vérifie les détails dans le livre.)','');}
+ s.mep=s.mep.replace('','');}
 const LANC=[
  ['Défense réduite','On enlève un ou deux défenseurs : l\'attaque a plus d\'espace et de surnombre.','Favorable'],
  ['Défense groupée au top','Les défenseurs restent serrés jusqu\'au signal : les espaces au large s\'ouvrent.','Favorable'],
@@ -1804,7 +1802,7 @@ let filt={th:'all',q:'',df:'0',fav:false,src:'all'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nn=f=>f.src==='skills'?60+parseInt(f.num):f.num?parseInt(f.num):99;
 const all=()=>F.concat(custom).sort((a,b)=>TH.findIndex(t=>t.k===a.th)-TH.findIndex(t=>t.k===b.th)||nn(a)-nn(b));
-const srcLab=f=>f.src==='skills'?`Livre Skills · technique ${f.num} · p.${f.pg}`:f.src==='livre'?`Livre · situation ${f.num} · p.${f.pg}`:f.mine?'Ma fiche':'Idée complémentaire';
+const srcLab=f=>f.src==='skills'?'Technique':f.src==='base'?'Situation':f.mine?'Ma fiche':'Idée complémentaire';
 const byId=id=>all().find(f=>f.id===id);
 const $=s=>document.querySelector(s);
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),1800)};
@@ -1830,14 +1828,14 @@ const legend='<div class="legend"><span><i class="dot" style="background:#d7322d
 
 /* ---------- FICHES ---------- */
 function vFiches(){
-  const list=all().filter(f=>(filt.th==='all'||f.th===filt.th)&&(filt.df==='0'||String(f.df)===filt.df)&&(!filt.fav||favs.includes(f.id))&&(filt.src==='all'||(filt.src==='livre'?f.src==='livre':filt.src==='skills'?f.src==='skills':filt.src==='mine'?f.mine:(!f.mine&&!f.src)))&&(!filt.q||(f.n+' '+(f.obj||[]).join(' ')+' '+f.mep).toLowerCase().includes(filt.q.toLowerCase())));
+  const list=all().filter(f=>(filt.th==='all'||f.th===filt.th)&&(filt.df==='0'||String(f.df)===filt.df)&&(!filt.fav||favs.includes(f.id))&&(filt.src==='all'||(filt.src==='base'?f.src==='base':filt.src==='skills'?f.src==='skills':filt.src==='mine'?f.mine:(!f.mine&&!f.src)))&&(!filt.q||(f.n+' '+(f.obj||[]).join(' ')+' '+f.mep).toLowerCase().includes(filt.q.toLowerCase())));
   const t=filt.th==='all'?null:thOf(filt.th);
   return `<h2>Fiches jeux par thème</h2>
   <div class="chips" role="tablist"><button class="chip${filt.th==='all'?' on':''}" data-th="all" style="${filt.th==='all'?'background:var(--ink);color:var(--bg)':''}">Tous (${all().length})</button>${TH.map(x=>`<button class="chip${filt.th===x.k?' on':''}" data-th="${x.k}" style="border-color:${x.c};${filt.th===x.k?'background:'+x.c:''}">${x.n} (${all().filter(f=>f.th===x.k).length})</button>`).join('')}</div>
   ${t?`<div class="why"><b>${esc(t.n)}</b> — ${esc(t.d)}${t.l?` · <a href="${SITE}${t.l}">Voir nos principes de jeu</a>`:''}</div>`:''}
   <div class="bar"><input id="q" type="search" placeholder="Chercher une fiche, un objectif…" value="${esc(filt.q)}">
   <select id="df"><option value="0">Toutes difficultés</option><option value="1"${filt.df==='1'?' selected':''}>● Débutant</option><option value="2"${filt.df==='2'?' selected':''}>●● Intermédiaire</option><option value="3"${filt.df==='3'?' selected':''}>●●● Confirmé</option></select>
-  <select id="srcf"><option value="all">Toutes les sources</option><option value="livre"${filt.src==='livre'?' selected':''}>Situations du livre</option><option value="skills"${filt.src==='skills'?' selected':''}>Livre Skills (techniques)</option><option value="idee"${filt.src==='idee'?' selected':''}>Idées complémentaires</option><option value="mine"${filt.src==='mine'?' selected':''}>Mes fiches</option></select>
+  <select id="srcf"><option value="all">Toutes les sources</option><option value="base"${filt.src==='base'?' selected':''}>Situations</option><option value="skills"${filt.src==='skills'?' selected':''}>Techniques</option><option value="idee"${filt.src==='idee'?' selected':''}>Idées complémentaires</option><option value="mine"${filt.src==='mine'?' selected':''}>Mes fiches</option></select>
   <button class="btn ghost" id="favf">${filt.fav?'★ Favoris':'☆ Favoris'}</button><button class="btn" id="add">+ Nouvelle fiche</button></div>
   ${list.length?`<div class="grid">${list.map(card).join('')}</div>`:'<div class="empty">Aucune fiche ne correspond. Change de filtre ou crée ta propre fiche.</div>'}`;
 }
@@ -1901,7 +1899,7 @@ function edClick(ev){
 }
 function saveEditor(e){e.preventDefault();const v=id=>$('#'+id).value.trim(),L=id=>v(id).split('\n').map(x=>x.trim()).filter(Boolean);
   Object.assign(ed,{n:v('e_n')||'Sans nom',th:v('e_th'),df:+v('e_df'),j:v('e_j'),t:v('e_t'),obj:L('e_obj'),mep:v('e_mep'),ess:L('e_ess'),plus:L('e_plus'),evo:L('e_evo'),eff:v('e_eff')});
-  const i=custom.findIndex(c=>c.id===ed.id);if(i>=0)custom[i]=ed;else custom.push(ed);LS.set('custom',custom);
+  ed.u=Date.now();const i=custom.findIndex(c=>c.id===ed.id);if(i>=0)custom[i]=ed;else custom.push(ed);LS.set('custom',custom);ghPush('Fiche : '+ed.n);
   const id=ed.id;ed=null;render();openFiche(id);toast('Fiche enregistrée');
 }
 
@@ -1986,15 +1984,52 @@ function vReperes(){
   <table><thead><tr><th>Lancement</th><th>Principe</th><th>Effet</th></tr></thead><tbody>${LANC.map(l=>`<tr><td><b>${l[0]}</b></td><td>${l[1]}</td><td>${l[2]}</td></tr>`).join('')}</tbody></table>
   <h3>Les trois formes de jeu</h3>
   <div class="two"><div class="panel"><h4>Jeu déployé</h4>Amener le ballon au large pour étirer la défense.</div><div class="panel"><h4>Jeu pénétrant</h4>Avancer droit avec des soutiens très proches et des passes courtes.</div><div class="panel"><h4>Jeu au pied</h4>Utiliser la profondeur laissée libre par la défense.</div><div class="panel"><h4>Les soutiens</h4>Axial (dans le dos du porteur), en avance (proche / éloigné), en retard.</div></div>
-  <h3>Sauvegarde de mes fiches</h3><p class="hint">Tes fiches, séances et plan restent dans ce navigateur. Copie le code pour le garder ou le coller sur un autre appareil.</p>
+  ${vSync()}<h3>Sauvegarde de mes fiches</h3><p class="hint">Tes fiches, séances et plan restent dans ce navigateur. Copie le code pour le garder ou le coller sur un autre appareil.</p>
   <div class="actions"><button class="btn ghost" id="exp">Copier ma sauvegarde</button></div>
   <div class="f"><label for="imp">Coller une sauvegarde</label><textarea id="imp" placeholder="Colle ici le code copié"></textarea><div class="actions"><button class="btn" id="impb">Importer</button></div></div>`;
 }
 
+/* ---------- SYNCHRO GITHUB (mes-fiches.json) ---------- */
+const GH={repo:'pepey64/rugby-m16',file:'mes-fiches.json',on:/github\.io$/.test(location.hostname)};
+let ghTok=LS.get('ghtok',''),ghDel=LS.get('ghdel',[]),ghState='';
+const b64e=t=>btoa(unescape(encodeURIComponent(t))),b64d=t=>decodeURIComponent(escape(atob(t.replace(/\s/g,''))));
+async function ghGet(){
+  const h={Accept:'application/vnd.github+json'};if(ghTok)h.Authorization='Bearer '+ghTok;
+  try{const r=await fetch(`https://api.github.com/repos/${GH.repo}/contents/${GH.file}?ref=main&t=${Date.now()}`,{headers:h});
+    if(r.ok){const j=await r.json();return{sha:j.sha,data:JSON.parse(b64d(j.content))}}
+    if(r.status===404)return{sha:null,data:{fiches:[],del:[]}};}catch(e){}
+  try{const r=await fetch(GH.file+'?t='+Date.now());if(r.ok)return{sha:undefined,data:await r.json()}}catch(e){}
+  return null}
+function ghMerge(data){if(!data)return false;let ch=false;
+  const del=new Set([...(data.del||[]),...ghDel]);
+  (data.fiches||[]).forEach(f=>{if(del.has(f.id))return;f.mine=true;const i=custom.findIndex(c=>c.id===f.id);
+    if(i<0){custom.push(f);ch=true}else if((f.u||0)>(custom[i].u||0)){custom[i]=f;ch=true}});
+  const n=custom.length;custom=custom.filter(c=>!del.has(c.id));if(custom.length!==n)ch=true;
+  ghDel=[...del];LS.set('ghdel',ghDel);if(ch)LS.set('custom',custom);return ch}
+async function ghPush(msg){
+  if(!GH.on||!ghTok)return;ghState='Envoi vers GitHub…';upd();
+  for(let k=0;k<2;k++){const cur=await ghGet();if(!cur||cur.sha===undefined){ghState='GitHub injoignable : réessaie plus tard.';upd();return}
+    ghMerge(cur.data);
+    const body={message:msg||'Mise à jour des fiches',content:b64e(JSON.stringify({fiches:custom.map(({mine,...f})=>f),del:ghDel},null,1)),branch:'main'};if(cur.sha)body.sha=cur.sha;
+    const r=await fetch(`https://api.github.com/repos/${GH.repo}/contents/${GH.file}`,{method:'PUT',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+ghTok},body:JSON.stringify(body)}).catch(()=>null);
+    if(r&&r.ok){ghState='✓ Fiches enregistrées sur GitHub ('+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+')';upd();toast('Enregistré sur GitHub');return}
+    if(r&&(r.status===401||r.status===403)){ghState='Clé refusée par GitHub : vérifie-la dans Repères.';upd();return}
+    if(!(r&&r.status===409))break}
+  ghState='Échec de l\'envoi vers GitHub : tes fiches restent sur ce téléphone, réessaie.';upd()}
+function upd(){const e=document.getElementById('ghst');if(e)e.textContent=ghState||(ghTok?'Connecté : chaque fiche créée ou modifiée part sur GitHub.':'Pas encore connecté.')}
+async function ghLoad(){const cur=await ghGet();if(cur&&ghMerge(cur.data))render()}
+function vSync(){
+  if(!GH.on)return `<h3>Partage de mes fiches</h3><p class="hint">Les fiches que tu crées s'enregistrent automatiquement sur GitHub quand tu utilises le site : <a href="https://pepey64.github.io/rugby-m16/fiches-jeux.html">pepey64.github.io/rugby-m16/fiches-jeux.html</a>.</p>`;
+  return `<h3>Mes fiches sur GitHub</h3><p class="hint">Avec ta clé GitHub, chaque fiche que tu crées, modifies ou supprimes est enregistrée dans le dépôt : elle apparaît pour tout le monde sur le site et sur tous tes appareils. Sans clé, tu vois les fiches déjà publiées mais les tiennes restent sur ce téléphone.</p>
+  <details class="panel"><summary><b>Créer ma clé (une seule fois)</b></summary><ol><li>Sur github.com, connecté à ton compte : <a href="https://github.com/settings/personal-access-tokens/new">Settings → Developer settings → Fine-grained tokens → Generate new token</a>.</li><li>Nom : « fiches rugby », durée : 1 an.</li><li>Repository access : <b>Only select repositories</b> → rugby-m16.</li><li>Permissions → Repository permissions → <b>Contents : Read and write</b>.</li><li>Génère la clé, copie-la et colle-la ci-dessous. Elle reste seulement dans ce navigateur.</li></ol></details>
+  <div class="f"><label for="ghk">Clé GitHub</label><input id="ghk" type="password" autocomplete="off" placeholder="github_pat_…" value="${ghTok?'••••••••':''}"></div>
+  <div class="actions"><button class="btn" id="ghsave">Enregistrer la clé</button><button class="btn ghost" id="ghnow">Envoyer mes fiches maintenant</button>${ghTok?'<button class="btn ghost" id="ghoff">Oublier la clé</button>':''}</div>
+  <p class="hint" id="ghst"></p>`}
+
 /* ---------- ROUTAGE ---------- */
 const V={fiches:vFiches,seance:vSeance,saison:vSaison,reperes:vReperes};
 function route(){const h=(location.hash||'#fiches').slice(1);return V[h]?h:'fiches'}
-function render(){const r=route();$('#view').innerHTML=V[r]();document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+r))}
+function render(){const r=route();$('#view').innerHTML=V[r]();upd();document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+r))}
 async function copy(txt){try{await navigator.clipboard.writeText(txt);toast('Copié')}catch(e){$('#box').innerHTML=`<div class="head" style="background:var(--pitch)"><h2>Copier</h2><button class="x" data-close>×</button></div><div class="body f"><p class="hint">Sélectionne le texte puis copie-le.</p><textarea style="min-height:300px">${esc(txt)}</textarea></div>`;$('#sheet').classList.add('open')}}
 const saveCur=()=>LS.set('cur',cur);
 
@@ -2007,8 +2042,8 @@ document.addEventListener('click',e=>{
   if(g('data-toseance')){const k=$('#slotpick').value,i=SLOTS.findIndex(s=>s[0]===k);cur.slots[i].fid=q('data-toseance');saveCur();toast('Ajoutée au créneau '+k);return}
   if(g('data-copy')){copy(ficheText(byId(q('data-copy'))));return}
   if(g('data-edit')){openEditor(byId(q('data-edit')));return}
-  if(g('data-dup')){const f=JSON.parse(JSON.stringify(byId(q('data-dup'))));f.id='m'+Date.now();delete f.src;delete f.prog;delete f.num;delete f.pg;f.n+=' (ma version)';openEditor(f);return}
-  if(g('data-del')){const b=g('data-del');if(b.dataset.ok){custom=custom.filter(c=>c.id!==q('data-del'));LS.set('custom',custom);closeSheet();render();toast('Fiche supprimée')}else{b.dataset.ok=1;b.textContent='Confirmer la suppression'}return}
+  if(g('data-dup')){const f=JSON.parse(JSON.stringify(byId(q('data-dup'))));f.id='m'+Date.now();delete f.src;delete f.prog;delete f.num;f.n+=' (ma version)';openEditor(f);return}
+  if(g('data-del')){const b=g('data-del');if(b.dataset.ok){const did=q('data-del'),dn=(byId(did)||{}).n;custom=custom.filter(c=>c.id!==did);LS.set('custom',custom);if(!ghDel.includes(did)){ghDel.push(did);LS.set('ghdel',ghDel)}ghPush('Suppression : '+dn);closeSheet();render();toast('Fiche supprimée')}else{b.dataset.ok=1;b.textContent='Confirmer la suppression'}return}
   if(g('data-tool')){tool=q('data-tool');pend=null;document.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('on',b.dataset.tool===tool));return}
   if(e.target.id==='clr'){ed.s={};$('#edwrap').innerHTML=pitch(ed.s,true);return}
   if(e.target.closest('#ed')){edClick(e);return}
@@ -2026,6 +2061,9 @@ document.addEventListener('click',e=>{
   if(g('data-goth')){filt.th=q('data-goth');location.hash='fiches';return}
   if(e.target.id==='pcopy'){copy(PER.map((p,i)=>`${p}\n  Thème : ${thOf(saison.per[i].th).n}\n  ${saison.per[i].note}`).join('\n\n'));return}
   if(e.target.id==='exp'){copy(JSON.stringify({custom,favs,seances,saison}));return}
+  if(e.target.id==='ghsave'){const v=$('#ghk').value.trim();if(v&&!v.startsWith('••')){ghTok=v;LS.set('ghtok',v);ghState='Clé enregistrée.';render();ghPush('Synchronisation des fiches')}return}
+  if(e.target.id==='ghnow'){if(!ghTok){toast('Ajoute d\'abord ta clé');return}ghPush('Synchronisation des fiches');return}
+  if(e.target.id==='ghoff'){ghTok='';LS.set('ghtok','');ghState='';render();return}
   if(e.target.id==='impb'){try{const d=JSON.parse($('#imp').value);if(Array.isArray(d.custom))custom=d.custom.map(c=>Object.assign(c,{mine:true}));if(Array.isArray(d.favs))favs=d.favs;if(Array.isArray(d.seances))seances=d.seances;if(d.saison&&Array.isArray(d.saison.per))saison=d.saison;LS.set('custom',custom);LS.set('favs',favs);LS.set('seances',seances);LS.set('saison',saison);toast('Sauvegarde importée');render()}catch(err){toast('Code invalide')}return}
 });
 document.addEventListener('input',e=>{
@@ -2053,6 +2091,7 @@ document.addEventListener('submit',e=>{if(e.target.id==='edf')saveEditor(e)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 window.addEventListener('hashchange',render);
 render();
+ghLoad();
 }
 </script>
 </body>
