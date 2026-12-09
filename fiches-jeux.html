@@ -64,6 +64,7 @@ h3{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size
 .panel ul{margin:.2em 0;padding-left:1.2em}
 li::marker{color:var(--pitch);font-weight:700}
 .sfig{margin:10px 0 6px;max-width:520px;background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden}.sfig figcaption{padding:6px 10px;font-size:14px;color:var(--muted)}.prog li{margin:.6em 0}
+.gif{display:block;width:100%;height:auto;border-radius:6px}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}.sgrid figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden}.sgrid figcaption{padding:8px 10px;font-size:14px;color:var(--muted)}
 .why{background:var(--soft);border-left:4px solid var(--pitch);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--muted);margin:6px 0}
@@ -1869,6 +1870,7 @@ S31:[
 };
 for(const k in SCH){const f=F.find(x=>x.id===k);if(f){f.sch=SCH[k];f.s=SCH[k][0].s}}}
 
+const GIFBASE='';
 const SCHI={S1:[0,1,4,9,10],S2:[1,5,8],S3:[-1,2,4],S4:[-1,6,8],S6:[-1,4],S8:[0,3,2],S13:[0,4],S15:[4,5,11,12],S16:[-1,2,11,6],S17:[1,2,5,11],S21:[0,5,2,6],S23:[0,2,5,12],S25:[0,4,8,10,12],S26:[0,6,7,8],S27:[-1,1,5,6],S29:[0,1,5,8],S31:[0,6,9,13,15]};
 for(const k in SCHI){const f=F.find(x=>x.id===k);if(f&&f.sch)f.sch.forEach((x,j)=>{x.i=SCHI[k][j];x.c=x.c.replace(/^Ex\. [0-9ab]+ · /,'')})}
 {const X=(id,i,c,s)=>{const f=F.find(x=>x.id===id);if(f){(f.sch=f.sch||[]).push({i,c,s})}};
@@ -2004,6 +2006,14 @@ X('S31',14,'Par deux depuis l\'axe : se lier avant l\'impact, têtes à l\'exté
 X('S31',16,'Deux boucliers, cible annoncée au dernier moment : se retrouver et se lier avant le nettoyage.',{d:[[60,22],[60,42]],e:[[76,32]],c:[[22,14],[22,50],[30,32]],a:[[30,20],[30,44]],r:[[32,20,56,24],[32,44,56,26]],t:[[76,26,'Gauche !']]});
 }
 
+F.push({id:'staff-cellules',src:'staff',th:'conservation',n:'Les cellules dans les couloirs',df:2,j:'9 + 10 + 3 cellules de 3 · 9 défenseurs',t:'15-20 min',gif:'jeu-cellules.gif',
+ obj:['Conserver le ballon après percussion','Libérer un ballon propre au sol','Gagner le ruck : éloigner la menace et s\'ancrer'],
+ mep:'Trois couloirs de 15 m de large. Dans chaque couloir : deux boucliers (B1, B2) et un gratteur (G). En face, trois blocs de 3 joueurs en diamant (T = tête, S1 = 1er soutien, S2 = 3e joueur), plus un 9 et un 10. Le 9 passe au 10, qui sert la cellule du couloir du milieu. La tête du diamant percute un bouclier, ou fait une « plus » dans le sens du jeu avant le contact. Libération, ruck, puis on continue dans le sens : le 9 arrive au ruck, passe au 10, qui sert la cellule extérieure, même travail. Rotation : le groupe du milieu passe dans le couloir extérieur opposé et celui de ce couloir vient au milieu ; on fait le retour dans l\'autre sens (milieu puis extérieur). Puis le groupe extérieur restant vient au milieu et celui du milieu part à l\'extérieur. On croise ainsi les couloirs pour que ce ne soit jamais le même groupe qui joue deux fois de suite au milieu.',
+ ess:['Tête : attitude à la percussion, épaule, ballon protégé','Appuis dynamiques au contact, je ne tombe pas tout de suite','Libération propre du ballon (chesting), ballon immobile vers son camp','1er soutien : j\'éloigne la menace (le gratteur G)','3e joueur : je m\'ancre au-dessus du ballon'],
+ plus:['La tête peut faire une « plus » pour fixer avant la percussion','9 et 10 : enchaîner vite pour jouer avant que la défense se replace','Attention : G est le gratteur, c\'est la menace à traiter en priorité'],
+ evo:['Boucliers plus ou moins résistants','Le gratteur entre plus tôt, ou deux gratteurs','Imposer la « plus » ou la percussion directe','Enchaîner plus vite les couloirs (fatigue)'],
+ eff:'Répéter percussion, libération et ruck dans les trois couloirs, avec une rotation qui fait travailler chaque groupe à tour de rôle.',
+ s:{z:[[33,4,0.1,56],[66,4,0.1,56]],d:[[17,10],[50,10],[83,10]],c:[[12,18],[22,18],[45,18],[55,18],[78,18],[88,18]],a:[[17,40],[13,46],[21,46],[50,40],[46,46],[54,46],[83,40],[79,46],[87,46]],e:[[28,56],[38,58]],b:[29,56],p:[[29,56,37,57],[39,57,49,41]],t:[[28,62,'9'],[38,64,'10']]}});
 const LANC=[
  ['Défense réduite','On enlève un ou deux défenseurs : l\'attaque a plus d\'espace et de surnombre.','Favorable'],
  ['Défense groupée au top','Les défenseurs restent serrés jusqu\'au signal : les espaces au large s\'ouvrent.','Favorable'],
@@ -2032,7 +2042,7 @@ let filt={th:'all',q:'',df:'0',fav:false,src:'all'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nn=f=>f.src==='skills'?60+parseInt(f.num):f.num?parseInt(f.num):99;
 const all=()=>F.concat(custom).sort((a,b)=>TH.findIndex(t=>t.k===a.th)-TH.findIndex(t=>t.k===b.th)||nn(a)-nn(b));
-const srcLab=f=>f.src==='skills'?'Technique':f.src==='base'?'Situation':f.mine?'Ma fiche':'Idée complémentaire';
+const srcLab=f=>f.src==='skills'?'Technique':f.src==='base'?'Situation':f.src==='staff'?'Jeu du staff':f.mine?'Ma fiche':'Idée complémentaire';
 const byId=id=>all().find(f=>f.id===id);
 const $=s=>document.querySelector(s);
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),1800)};
@@ -2059,14 +2069,14 @@ const legend='<div class="legend"><span><i class="dot" style="background:#d7322d
 
 /* ---------- FICHES ---------- */
 function vFiches(){
-  const list=all().filter(f=>(filt.th==='all'||f.th===filt.th)&&(filt.df==='0'||String(f.df)===filt.df)&&(!filt.fav||favs.includes(f.id))&&(filt.src==='all'||(filt.src==='base'?f.src==='base':filt.src==='skills'?f.src==='skills':filt.src==='mine'?f.mine:(!f.mine&&!f.src)))&&(!filt.q||(f.n+' '+(f.obj||[]).join(' ')+' '+f.mep).toLowerCase().includes(filt.q.toLowerCase())));
+  const list=all().filter(f=>(filt.th==='all'||f.th===filt.th)&&(filt.df==='0'||String(f.df)===filt.df)&&(!filt.fav||favs.includes(f.id))&&(filt.src==='all'||(filt.src==='base'?f.src==='base':filt.src==='skills'?f.src==='skills':filt.src==='staff'?f.src==='staff':filt.src==='mine'?f.mine:(!f.mine&&!f.src)))&&(!filt.q||(f.n+' '+(f.obj||[]).join(' ')+' '+f.mep).toLowerCase().includes(filt.q.toLowerCase())));
   const t=filt.th==='all'?null:thOf(filt.th);
   return `<h2>Fiches jeux par thème</h2>
   <div class="chips" role="tablist"><button class="chip${filt.th==='all'?' on':''}" data-th="all" style="${filt.th==='all'?'background:var(--ink);color:var(--bg)':''}">Tous (${all().length})</button>${TH.map(x=>`<button class="chip${filt.th===x.k?' on':''}" data-th="${x.k}" style="border-color:${x.c};${filt.th===x.k?'background:'+x.c:''}">${x.n} (${all().filter(f=>f.th===x.k).length})</button>`).join('')}</div>
   ${t?`<div class="why"><b>${esc(t.n)}</b> — ${esc(t.d)}${t.l?` · <a href="${SITE}${t.l}">Voir nos principes de jeu</a>`:''}</div>`:''}
   <div class="bar"><input id="q" type="search" placeholder="Chercher une fiche, un objectif…" value="${esc(filt.q)}">
   <select id="df"><option value="0">Toutes difficultés</option><option value="1"${filt.df==='1'?' selected':''}>● Débutant</option><option value="2"${filt.df==='2'?' selected':''}>●● Intermédiaire</option><option value="3"${filt.df==='3'?' selected':''}>●●● Confirmé</option></select>
-  <select id="srcf"><option value="all">Toutes les sources</option><option value="base"${filt.src==='base'?' selected':''}>Situations</option><option value="skills"${filt.src==='skills'?' selected':''}>Techniques</option><option value="idee"${filt.src==='idee'?' selected':''}>Idées complémentaires</option><option value="mine"${filt.src==='mine'?' selected':''}>Mes fiches</option></select>
+  <select id="srcf"><option value="all">Toutes les sources</option><option value="base"${filt.src==='base'?' selected':''}>Situations</option><option value="skills"${filt.src==='skills'?' selected':''}>Techniques</option><option value="staff"${filt.src==='staff'?' selected':''}>Jeux du staff</option><option value="idee"${filt.src==='idee'?' selected':''}>Idées complémentaires</option><option value="mine"${filt.src==='mine'?' selected':''}>Mes fiches</option></select>
   <button class="btn ghost" id="favf">${filt.fav?'★ Favoris':'☆ Favoris'}</button><button class="btn" id="add">+ Nouvelle fiche</button></div>
   ${list.length?`<div class="grid">${list.map(card).join('')}</div>`:'<div class="empty">Aucune fiche ne correspond. Change de filtre ou crée ta propre fiche.</div>'}`;
 }
@@ -2075,7 +2085,7 @@ function openFiche(id){
   const f=byId(id);if(!f)return;const t=thOf(f.th);
   const ul=a=>`<ul>${(a||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
   $('#box').innerHTML=`<div class="head" style="background:${t.c}"><div style="flex:1"><span class="th" style="color:#fff;opacity:.9">${esc(t.n)} · ${stars(f.df)} · ${esc(srcLab(f))}</span><h2>${esc(f.n)}</h2></div><button class="x" data-close aria-label="Fermer">×</button></div>
-  <div class="body">${pitch(f.s)}${legend}
+  <div class="body">${f.gif?`<img class="gif" src="${GIFBASE}${f.gif}" alt="Animation du jeu, temps par temps">`:pitch(f.s)}${legend}
   <div class="meta"><span>👥 ${esc(f.j)}</span><span>⏱ ${esc(f.t)}</span></div>
   <h3>Objectifs</h3><p style="margin:0">À la fin de la situation, le joueur doit être capable de :</p>${ul(f.obj)}
   <h3>${f.src==='skills'?'Définition et utilité':'Mise en place et lancement'}</h3><p>${esc(f.mep)}</p>${schAt(f,-1,pitch)}
@@ -2173,7 +2183,7 @@ function sharePage(){const t=thOf(cur.th);let h=0;
   const blocks=cur.slots.map((s,i)=>{const d=SLOTS[i],f=byId(s.fid),m=+s.min||0;const st=h;h+=m;if(!m&&!f&&!s.note)return'';
     const ul=a=>a&&a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
     return `<section><div class="hd" style="border-color:${f?thOf(f.th).c:'#42822f'}"><span class="lt">${d[0]}</span><div><div class="tm">${st}′ → ${h}′ · ${m} min · ${esc(d[1])}</div><h2>${esc(f?f.n:d[1])}</h2>${f?`<div class="tm">${esc(thOf(f.th).n)} · ${esc(f.j)}</div>`:''}</div></div>
-    ${f?pitch(f.s).replace(/var\(--pitch\)/g,'#42822f').replace(/var\(--deep\)/g,'#2f6322')+`<h3>Mise en place</h3><p>${esc(f.mep)}</p><div class="two"><div><h3>Ce qu'on dit</h3>${ul(f.ess)}</div>${f.evo&&f.evo.length?`<div><h3>Évolutions</h3>${ul(f.evo)}</div>`:f.sch?'':`<div><h3>Exercices</h3>${ul(f.prog)}</div>`}</div>`+(f.prog&&f.prog.length&&f.sch?(()=>{const pf=x=>pitch(x).replace(/var\(--pitch\)/g,'#42822f').replace(/var\(--deep\)/g,'#2f6322');return schAt(f,-1,pf)+'<h3>Exercices et schémas</h3>'+progHTML(f,pf)})():''):''}
+    ${f&&f.gif?`<img src="https://pepey64.github.io/rugby-m16/${f.gif}" style="width:100%;max-width:520px;border-radius:6px" alt="">`:''}${f?pitch(f.s).replace(/var\(--pitch\)/g,'#42822f').replace(/var\(--deep\)/g,'#2f6322')+`<h3>Mise en place</h3><p>${esc(f.mep)}</p><div class="two"><div><h3>Ce qu'on dit</h3>${ul(f.ess)}</div>${f.evo&&f.evo.length?`<div><h3>Évolutions</h3>${ul(f.evo)}</div>`:f.sch?'':`<div><h3>Exercices</h3>${ul(f.prog)}</div>`}</div>`+(f.prog&&f.prog.length&&f.sch?(()=>{const pf=x=>pitch(x).replace(/var\(--pitch\)/g,'#42822f').replace(/var\(--deep\)/g,'#2f6322');return schAt(f,-1,pf)+'<h3>Exercices et schémas</h3>'+progHTML(f,pf)})():''):''}
     ${s.note?`<p class="note"><b>Note :</b> ${esc(s.note)}</p>`:''}</section>`}).join('');
   return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(cur.titre||'Séance '+cur.cat)} – ${esc(cur.date)}</title>
 <style>body{margin:0;font:16px/1.5 system-ui,-apple-system,sans-serif;background:#f3f5f1;color:#18221b}header{background:#42822f;color:#fff;padding:20px 16px}header h1{margin:4px 0;font-size:30px;line-height:1.05;text-transform:uppercase}.w{max-width:760px;margin:0 auto}main{padding:8px 12px 40px}section{background:#fff;border:1px solid #d6ddd5;border-radius:10px;margin:14px 0;padding:12px;break-inside:avoid}.hd{display:flex;gap:10px;align-items:flex-start;border-left:6px solid;padding-left:10px;margin-bottom:10px}.lt{font-weight:800;font-size:22px;background:#42822f;color:#fff;border-radius:50%;min-width:38px;height:38px;display:grid;place-items:center}h2{margin:0;font-size:21px;text-transform:uppercase;line-height:1.1}h3{margin:12px 0 2px;font-size:15px;text-transform:uppercase;color:#2f6322}.tm{font-size:13.5px;color:#56635a}svg{display:block;width:100%;height:auto;border-radius:6px}ul{margin:4px 0;padding-left:1.2em}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.note{background:#eef4ea;padding:8px 10px;border-radius:6px}.meta{opacity:.95}@media(max-width:560px){.two{grid-template-columns:1fr}}.pbtn{position:fixed;right:14px;bottom:14px;border:0;border-radius:999px;background:#d7322d;color:#fff;font:700 16px system-ui;padding:12px 18px;box-shadow:0 4px 12px rgba(0,0,0,.25);cursor:pointer}@media print{.pbtn{display:none}body{background:#fff}header{background:#fff!important;color:#000!important;border-bottom:3px solid #42822f;padding:0 0 8px!important}section{break-inside:auto;border-color:#bbb}svg,figure,.hd{break-inside:avoid}svg{max-width:9cm}@page{margin:12mm}}</style></head><body><button class="pbtn" onclick="print()">🖨 Imprimer</button>
@@ -2269,6 +2279,7 @@ function vSync(){
 /* ---------- ROUTAGE ---------- */
 const V={fiches:vFiches,seance:vSeance,saison:vSaison,reperes:vReperes};
 function route(){const h=(location.hash||'#fiches').slice(1);return V[h]?h:'fiches'}
+function deep(){const h=location.hash.slice(1);if(h.startsWith('f-')&&byId(h.slice(2)))openFiche(h.slice(2))}
 function render(){const r=route();$('#view').innerHTML=V[r]();upd();document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+r))}
 async function copy(txt){try{await navigator.clipboard.writeText(txt);toast('Copié')}catch(e){$('#box').innerHTML=`<div class="head" style="background:var(--pitch)"><h2>Copier</h2><button class="x" data-close>×</button></div><div class="body f"><p class="hint">Sélectionne le texte puis copie-le.</p><textarea style="min-height:300px">${esc(txt)}</textarea></div>`;$('#sheet').classList.add('open')}}
 const saveCur=()=>LS.set('cur',cur);
@@ -2330,8 +2341,8 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('submit',e=>{if(e.target.id==='edf')saveEditor(e)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
-window.addEventListener('hashchange',render);
-render();
+window.addEventListener('hashchange',()=>{render();deep()});
+render();deep();
 ghLoad();
 }
 </script>
