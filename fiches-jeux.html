@@ -64,6 +64,7 @@ h3{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size
 .panel ul{margin:.2em 0;padding-left:1.2em}
 li::marker{color:var(--pitch);font-weight:700}
 .sfig{margin:10px 0 6px;max-width:520px;background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden}.sfig figcaption{padding:6px 10px;font-size:14px;color:var(--muted)}.prog li{margin:.6em 0}
+.btn.wa{background:#25d366;color:#fff;text-decoration:none;display:inline-flex;align-items:center}
 .gif{display:block;width:100%;height:auto;border-radius:6px}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}.sgrid figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:8px;overflow:hidden}.sgrid figcaption{padding:8px 10px;font-size:14px;color:var(--muted)}
 .why{background:var(--soft);border-left:4px solid var(--pitch);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
@@ -2093,7 +2094,7 @@ function openFiche(id){
   ${f.prog&&f.prog.length?`<h3>Progression d'exercices</h3>${progHTML(f,pitch)}`:''}${f.evo&&f.evo.length?`<h3>Évolutions</h3>${ul(f.evo)}`:''}
   <div class="why"><b>Effet recherché</b><br>${esc(f.eff)}</div>
   ${t.l?`<p><a href="${SITE}${t.l}">Lien avec nos principes de jeu : ${esc(t.n)}</a></p>`:''}
-  <div class="actions"><button class="btn" data-fav="${esc(f.id)}">${favs.includes(f.id)?'★ Retirer des favoris':'☆ Favori'}</button>
+  <div class="actions"><a class="btn wa" href="${waLink(f)}" target="_blank" rel="noopener">Partager sur WhatsApp</a><button class="btn" data-fav="${esc(f.id)}">${favs.includes(f.id)?'★ Retirer des favoris':'☆ Favori'}</button>
   <select id="slotpick" class="btn ghost" aria-label="Créneau de la séance">${SLOTS.map(s=>`<option value="${s[0]}"${s[0]==='c'?' selected':''}>${s[0]}. ${s[1]}</option>`).join('')}</select>
   <button class="btn ghost" data-toseance="${esc(f.id)}">+ Ajouter à la séance</button>
   <button class="btn ghost" data-copy="${esc(f.id)}">Copier le texte</button>
@@ -2104,6 +2105,11 @@ const fig1=(x,pf)=>`<figure class="sfig">${pf(x.s)}<figcaption>${esc(x.c)}</figc
 const schAt=(f,i,pf)=>(f.sch||[]).filter(x=>x.i===i).map(x=>fig1(x,pf)).join('');
 const progHTML=(f,pf)=>`<ol class="prog">${f.prog.map((x,i)=>`<li>${esc(x)}${schAt(f,i,pf)}</li>`).join('')}</ol>`;
 const schFig0=f=>f.sch&&f.sch.length?`<h3>Schémas des exercices</h3><div class="sgrid">${f.sch.map(x=>`<figure>${pitch(x.s)}<figcaption>${esc(x.c)}</figcaption></figure>`).join('')}</div>`:'';
+const FURL='https://pepey64.github.io/rugby-m16/fiches-jeux.html';
+function waLink(f){const t=thOf(f.th);const L=[`🏉 *${f.n}*`,`${t.n} · ${f.j||''} · ${f.t||''}`];
+  if(f.obj&&f.obj.length)L.push('','🎯 '+f.obj.join(' · '));
+  L.push('','📋 Fiche complète avec schémas :',FURL+'#f-'+encodeURIComponent(f.id));
+  return 'https://wa.me/?text='+encodeURIComponent(L.join('\n'))}
 function ficheText(f){const t=thOf(f.th);const l=(h,a)=>a&&a.length?`\n${h} :\n${a.map(x=>'- '+x).join('\n')}`:'';
   return `${f.n.toUpperCase()} (${t.n} · difficulté ${f.df}/3 · ${srcLab(f)})\nJoueurs : ${f.j} · Durée : ${f.t}${l('Objectifs',f.obj)}\n\nMise en place : ${f.mep}${l('Essentiel',f.ess)}${l('Pour aller plus loin',f.plus)}${l('Évolutions',f.evo)}${l('Exercices',f.prog)}\n\nEffet recherché : ${f.eff}`}
 function closeSheet(){$('#sheet').classList.remove('open');document.body.style.overflow=''}
@@ -2279,7 +2285,7 @@ function vSync(){
 /* ---------- ROUTAGE ---------- */
 const V={fiches:vFiches,seance:vSeance,saison:vSaison,reperes:vReperes};
 function route(){const h=(location.hash||'#fiches').slice(1);return V[h]?h:'fiches'}
-function deep(){const h=location.hash.slice(1);if(h.startsWith('f-')&&byId(h.slice(2)))openFiche(h.slice(2))}
+function deep(){let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch(e){}if(h.startsWith('f-')&&byId(h.slice(2)))openFiche(h.slice(2))}
 function render(){const r=route();$('#view').innerHTML=V[r]();upd();document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+r))}
 async function copy(txt){try{await navigator.clipboard.writeText(txt);toast('Copié')}catch(e){$('#box').innerHTML=`<div class="head" style="background:var(--pitch)"><h2>Copier</h2><button class="x" data-close>×</button></div><div class="body f"><p class="hint">Sélectionne le texte puis copie-le.</p><textarea style="min-height:300px">${esc(txt)}</textarea></div>`;$('#sheet').classList.add('open')}}
 const saveCur=()=>LS.set('cur',cur);
