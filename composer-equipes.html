@@ -130,7 +130,7 @@ body.show .team header b{font-size:2.2rem}
       <fieldset><legend>Type d'équipes</legend><div class="seg" data-o="mode"><button data-x="eq">Équilibrées</button><button data-x="niv">Par niveau</button><button data-x="sep">Avants et trois-quarts séparés</button><button data-x="has">Au hasard</button></div></fieldset>
       <fieldset><legend>Qui joue ?</legend><div class="seg" data-o="pos"><button data-x="">Tous</button><button data-x="A">Avants</button><button data-x="T">Trois-quarts</button></div></fieldset>
       <fieldset><legend>Niveaux retenus</legend><div class="seg" id="lv"><button data-x="1">1 débutant</button><button data-x="2">2 intermédiaire</button><button data-x="3">3 confirmé</button></div></fieldset>
-      <fieldset><legend>S'il reste des joueurs</legend><div class="seg" data-o="rest"><button data-x="rep">Répartir dans les équipes</button><button data-x="rem">Remplaçants</button></div></fieldset>
+      <fieldset><legend>S'il reste des joueurs</legend><div class="seg" data-o="rest"><button data-x="rem">Remplaçants</button><button data-x="inc">Équipe incomplète</button><button data-x="rep">Répartir dans les équipes</button></div></fieldset>
     </div>
     <p id="prev" aria-live="polite"></p>
   </div>
@@ -149,9 +149,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const pl=(n,w)=>n+' '+w+(n>1?'s':'');
 const COL=[['Rouge','#c8102e','#fff'],['Bleu','#1f5fbf','#fff'],['Jaune','#f5c518','#14231a'],['Vert','#1f7a3f','#fff'],['Orange','#f08a24','#14231a'],['Blanc','#ffffff','#14231a'],['Noir','#1b1f1d','#fff'],['Violet','#6b3fa0','#fff']];
 const POS={A:'Avant',T:'Trois-quarts'};
-const DEF={size:7,mode:'eq',pos:'',lv:[1,2,3],rest:'rep',show:false};
+const DEF={size:7,mode:'eq',pos:'',lv:[1,2,3],rest:'rem',show:false};
 let db={players:[],abs:{},date:'',opt:{...DEF},teams:null,bench:[]},sel=null,view;
-try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.players))db={...db,...d,opt:{...DEF,...d.opt}}}catch(e){}
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.players))db={...db,...d,opt:{...DEF,...d.opt}};if(!db.v){db.v=2;db.opt.rest='rem'}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast("Ce navigateur n'enregistre pas les données : elles seront perdues à la fermeture.")}};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const P=id=>db.players.find(p=>p.id===id);
@@ -204,11 +204,14 @@ function sync(){if(!db.teams)return;const ok=new Set(here().map(p=>p.id)),f=a=>a
 
 /* ---- constitution ---- */
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-/* tailles d'équipes pour n joueurs : {t:[...], b:remplaçants} */
-function plan(n,N,rest){const none={t:[],b:n};if(n<3)return none;
-  if(rest==='rem'){const k=Math.floor(n/N);return{t:Array(k).fill(N),b:n-k*N}}
-  let best=null;[Math.floor(n/N),Math.ceil(n/N)].forEach(k=>{if(k<1||Math.floor(n/k)<3||Math.ceil(n/k)>15)return;const d=Math.abs(n/k-N);if(!best||d<best.d)best={k,d}});
-  if(!best)return none;const{k}=best,q=Math.floor(n/k),r=n%k;return{t:Array.from({length:k},(_,i)=>q+(i<r?1:0)),b:0}}
+/* tailles d'équipes pour n joueurs : {t:[...], b:remplaçants}. L'effectif demandé est respecté ;
+   seul « Répartir » s'en écarte, d'un joueur en moins ou de deux en plus au maximum */
+function plan(n,N,rest){const k=Math.floor(n/N),left=n-k*N,exact={t:Array(k).fill(N),b:left};
+  if(rest==='inc'&&k&&left>=3)return{t:[...exact.t,left],b:0};
+  if(rest==='rep'&&left){let best=null;[k,k+1].forEach(c=>{if(!c)return;const lo=Math.floor(n/c),hi=Math.ceil(n/c),d=Math.abs(n/c-N);
+      if(lo<Math.max(3,N-1)||hi>Math.min(15,N+2))return;if(!best||d<best.d)best={c,d}});
+    if(best){const{c}=best,q=Math.floor(n/c),r=n%c;return{t:Array.from({length:c},(_,i)=>q+(i<r?1:0)),b:0}}}
+  return exact}
 /* départ au hasard puis échanges deux à deux tant que l'écart avants / niveaux diminue */
 function balance(L,sizes,can){if(sizes.length<2)return[L];
   const feat=p=>{const v=[p.p==='A'?1:0,p.p==='T'?1:0,p.l,0,0,0,0,0,0];v[2+p.l]=1;if(p.p==='A')v[5+p.l]=1;return v},W=[6,6,4,1,1,1,1,1,1];
@@ -231,7 +234,7 @@ function build(L,o){L=shuf(L);let teams=[],bench=[];
 function sizesTxt(t){const c={};t.forEach(s=>c[s]=(c[s]||0)+1);return Object.keys(c).sort((a,b)=>b-a).map(s=>pl(c[s],'équipe')+' de '+s).join(' et ')}
 function preview(){const L=pool(),o=db.opt;let t=[],b=0;const add=n=>{const r=plan(n,o.size,o.rest);t.push(...r.t);b+=r.b;return r.t.length};let miss='';
   if(o.mode==='sep'){const a=L.filter(p=>p.p==='A').length,q=L.filter(p=>p.p==='T').length;b+=L.length-a-q;const ka=add(a),kq=add(q);if(t.length&&(!ka||!kq))miss=' Il n\'y a pas assez '+(ka?'de trois-quarts':'d\'avants')+' pour faire une équipe.'}else add(L.length);
-  const ok=t.length>0;return{ok,txt:!db.players.length?'Ajoute d\'abord tes joueurs dans Effectif.':ok?pl(L.length,'joueur')+' : '+sizesTxt(t)+(b?', '+pl(b,'remplaçant'):'')+'.'+miss:pl(L.length,'joueur')+' avec ces filtres : pas assez pour une équipe de '+o.size+'.'}}
+  const ok=t.length>0;return{ok,txt:!db.players.length?'Ajoute d\'abord tes joueurs dans Effectif.':ok?pl(L.length,'joueur')+' : '+sizesTxt(t)+(b?', '+pl(b,'remplaçant'):'')+'.'+miss+(o.mode!=='sep'&&t.length===1&&b&&L.length>=6?' Pour faire deux équipes, choisis '+Math.floor(L.length/2)+' joueurs ou « Équipe incomplète ».':''):pl(L.length,'joueur')+' avec ces filtres : pas assez pour une équipe de '+o.size+'.'}}
 function make(){const r=build(pool(),db.opt);if(!r.teams.length)return;db.teams=r.teams.map(g=>g.map(p=>p.id));db.bench=r.bench.map(p=>p.id);sel=null;draw();$('#tools').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 const nameT=i=>COL[i]?COL[i][0]:'Équipe '+(i+1);
 const ord=ids=>ids.map(P).filter(Boolean).sort((a,b)=>(a.p||'Z').localeCompare(b.p||'Z')||byName(a,b));
