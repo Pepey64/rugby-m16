@@ -49,6 +49,9 @@ textarea{min-height:130px;resize:vertical}
 .row input{border-color:transparent;background:transparent;font-weight:700;padding-left:var(--s1)}
 .row input:hover,.row input:focus{border-color:var(--ctl)}
 .x{border:0;background:none;width:44px;height:44px;border-radius:var(--r);color:var(--muted);display:grid;place-items:center}
+.po{display:flex;gap:var(--s2)}.po label{font-size:.85rem;color:var(--muted);flex:1}
+select{display:block;width:100%;min-width:130px;min-height:44px;border:1px solid var(--ctl);border-radius:var(--r);background:var(--card);color:var(--ink);font-size:1rem;padding:0 8px}select:disabled{opacity:.45}
+.sub{margin:var(--s3) 0 var(--s2);color:var(--muted)}.seg small{font-size:.85rem;opacity:.85}.ko{color:var(--accent)}
 /* appel */
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:var(--s2)}
 .pl{border:1px solid var(--ctl);border-left:6px solid var(--green);border-radius:var(--r);background:var(--card);min-height:56px;padding:var(--s2) var(--s3);text-align:left;font-weight:700;line-height:1.2;overflow-wrap:anywhere;transition:opacity .12s}
@@ -90,7 +93,7 @@ body.show .teams{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1f
 body.show .team li button{font-size:1.5rem;cursor:default}
 body.show .team header b{font-size:2.2rem}
 #quit{position:fixed;right:16px;bottom:16px;z-index:9}
-@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr) auto}.row input{grid-column:1}.row .x{grid-column:2;grid-row:1}.row .seg{gap:6px;flex-wrap:nowrap}.row .seg button{padding:4px 9px}.tiles{grid-template-columns:1fr 1fr}.dock p{width:100%}.dock .btn{flex:1}}
+@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr) auto}.row input{grid-column:1}.row .x{grid-column:2;grid-row:1}.row .po,.row .seg{grid-column:1/-1}.row select{min-width:0}.row .seg{gap:6px;flex-wrap:nowrap}.row .seg button{padding:4px 9px}.tiles{grid-template-columns:1fr 1fr}.dock p{width:100%}.dock .btn{flex:1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{nav,body>header,.staff,.dock,#toast{display:none!important}.team{break-inside:avoid}}
 </style>
@@ -108,7 +111,7 @@ body.show .team header b{font-size:2.2rem}
   <div class="panel">
     <label class="f" for="paste">Ajouter des joueurs, un par ligne</label>
     <textarea id="paste" aria-describedby="ph"></textarea>
-    <p class="note" id="ph">Un nom suffit. Tu peux aussi préciser le poste et le niveau : <b>Martin Dupont ; avant ; 3</b> ou <b>Paul Durand ; 3/4 ; 2</b>.</p>
+    <p class="note" id="ph">Un nom suffit. Tu peux aussi préciser le poste et le niveau : <b>Martin Dupont ; pilier ; 3</b> ou <b>Paul Durand ; centre ; ailier ; 2</b> (le deuxième est son poste de remplacement).</p>
     <div class="bar"><button class="btn pri" id="add">Ajouter à l'effectif</button><button class="btn" id="demo">Essayer avec un effectif fictif</button></div>
   </div>
   <div class="bar"><h2 id="efft"></h2><button class="btn" id="copyEff">Copier l'effectif</button><button class="btn warn" id="wipe">Tout effacer</button></div>
@@ -128,7 +131,7 @@ body.show .team header b{font-size:2.2rem}
     <div class="opts">
       <fieldset><legend id="szl">Joueurs par équipe</legend><div class="size"><button class="btn" id="minus" aria-label="Un joueur de moins">−</button><output id="szo"></output><button class="btn" id="plus" aria-label="Un joueur de plus">+</button><input type="range" id="sz" min="3" max="15" aria-labelledby="szl"></div></fieldset>
       <fieldset><legend>Type d'équipes</legend><div class="seg" data-o="mode"><button data-x="eq">Équilibrées</button><button data-x="niv">Par niveau</button><button data-x="sep">Avants et trois-quarts séparés</button><button data-x="has">Au hasard</button></div></fieldset>
-      <fieldset><legend>Qui joue ?</legend><div class="seg" data-o="pos"><button data-x="">Tous</button><button data-x="A">Avants</button><button data-x="T">Trois-quarts</button></div></fieldset>
+      <fieldset><legend>Qui joue ?</legend><div class="seg" data-o="pos"><button data-x="">Tous</button><button data-x="A">Avants</button><button data-x="T">Trois-quarts</button></div><p class="sub" id="pol">Ou seulement ces postes :</p><div class="seg" id="posts" role="group" aria-labelledby="pol"></div></fieldset>
       <fieldset><legend>Niveaux retenus</legend><div class="seg" id="lv"><button data-x="1">1 débutant</button><button data-x="2">2 intermédiaire</button><button data-x="3">3 confirmé</button></div></fieldset>
       <fieldset><legend>S'il reste des joueurs</legend><div class="seg" data-o="rest"><button data-x="rem">Remplaçants</button><button data-x="inc">Équipe incomplète</button><button data-x="rep">Répartir dans les équipes</button></div></fieldset>
     </div>
@@ -148,8 +151,12 @@ const KEY='m16-equipes-v1',$=s=>document.querySelector(s),$$=s=>[...document.que
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const pl=(n,w)=>n+' '+w+(n>1?'s':'');
 const COL=[['Rouge','#c8102e','#fff'],['Bleu','#1f5fbf','#fff'],['Jaune','#f5c518','#14231a'],['Vert','#1f7a3f','#fff'],['Orange','#f08a24','#14231a'],['Blanc','#ffffff','#14231a'],['Noir','#1b1f1d','#fff'],['Violet','#6b3fa0','#fff']];
-const POS={A:'Avant',T:'Trois-quarts'};
-const DEF={size:7,mode:'eq',pos:'',lv:[1,2,3],rest:'rem',show:false};
+/* postes : [code, groupe, nom, pluriel, nombre dans un XV, mots reconnus au collage] */
+const PO=[['PI','A','Pilier','Piliers',2,/^piliers?( gauche| droit)?$/],['TA','A','Talonneur','Talonneurs',1,/^talon(neur)?s?$/],['DL','A','2e ligne','2e ligne',2,/^(2|2e|2eme|deuxieme|seconde) ?lignes?$/],['TL','A','3e ligne','3e ligne',3,/^(3|3e|3eme|troisieme) ?lignes?( aile| centre)?$|^(numero|n°) ?8$/],
+['DM','T','Demi de mêlée','Demis de mêlée',1,/^(demi de )?melee$/],['DO','T','Ouvreur','Ouvreurs',1,/^(ouvreur|(demi d.)?ouverture)$/],['CE','T','Centre','Centres',2,/^centres?$/],['AI','T','Ailier','Ailiers',2,/^ailiers?$/],['AR','T','Arrière','Arrières',1,/^arrieres?$/]];
+const PK=Object.fromEntries(PO.map((x,i)=>[x[0],{g:x[1],n:x[2],i}]));
+const gen=p=>p.q?PK[p.q].n:p.p==='A'?'Avant':p.p==='T'?'3/4':'Poste ?';
+const DEF={size:7,mode:'eq',pos:'',posts:[],lv:[1,2,3],rest:'rem',show:false};
 let db={players:[],abs:{},date:'',opt:{...DEF},teams:null,bench:[]},sel=null,view;
 try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.players))db={...db,...d,opt:{...DEF,...d.opt}};if(!db.v){db.v=2;db.opt.rest='rem'}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast("Ce navigateur n'enregistre pas les données : elles seront perdues à la fermeture.")}};
@@ -157,43 +164,49 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+
 const P=id=>db.players.find(p=>p.id===id);
 const byName=(a,b)=>a.n.localeCompare(b.n,'fr');
 const here=()=>db.players.filter(p=>!db.abs[p.id]);
-const pool=()=>here().filter(p=>(!db.opt.pos||p.p===db.opt.pos)&&db.opt.lv.includes(p.l));
+const pool=()=>here().filter(p=>(db.opt.posts.length?db.opt.posts.includes(p.q):!db.opt.pos||p.p===db.opt.pos)&&db.opt.lv.includes(p.l));
 let tt;function toast(m,lab,fn){const t=$('#toast');t.textContent=m;if(lab){const b=document.createElement('button');b.textContent=lab;b.onclick=()=>{t.hidden=true;fn()};t.append(b)}t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,lab?7000:3500)}
 async function copy(txt,ok){try{await navigator.clipboard.writeText(txt)}catch(e){const a=document.createElement('textarea');a.value=txt;document.body.append(a);a.select();const r=document.execCommand('copy');a.remove();if(!r)return toast('Copie impossible dans ce navigateur.')}toast(ok)}
 
 /* ---- effectif ---- */
+const optsP=(v,g)=>`<option value="">${g?'À choisir':'Aucun autre'}</option>`+[['A','Avants','Avant ?'],['T','Trois-quarts','3/4 ?']].map(([k,t,x])=>`<optgroup label="${t}">${g?`<option value="g${k}"${v==='g'+k?' selected':''}>${x}</option>`:''}${PO.filter(y=>y[1]===k).map(y=>`<option value="${y[0]}"${v===y[0]?' selected':''}>${y[2]}</option>`).join('')}</optgroup>`).join('');
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
-function parse(txt){return txt.split(/\r?\n/).map(l=>{let o={p:null,l:null},n=[];
+function parse(txt){return txt.split(/\r?\n/).map(l=>{let o={p:null,l:null,q:null,q2:null},n=[],h;
   l.replace(/^\s*(?:\d+\s*[.)-]|[-•*])\s*/,'').split(/[;\t,]/).map(s=>s.trim()).filter(Boolean).forEach((f,i)=>{
-    if(i&&/^avants?$/i.test(f))o.p='A';else if(i&&/^(3\/4|trois[- ]quarts?|arri[eè]res?)$/i.test(f))o.p='T';
+    if(i&&(h=PO.find(x=>x[5].test(norm(f))))){if(o.q)o.q2=h[0];else{o.q=h[0];o.p=h[1]}}
+    else if(i&&/^avants?$/i.test(f))o.p='A';else if(i&&/^(3\/4|trois[- ]quarts?)$/i.test(f))o.p='T';
     else if(i&&/^(niveau\s*)?[123]$/i.test(f))o.l=+f.slice(-1);else n.push(f)});
   o.n=n.join(' ').replace(/\s+/g,' ').slice(0,60);return o}).filter(o=>o.n)}
 let seq=Date.now();
 function addAll(list){let a=0,u=0;list.forEach(o=>{const e=db.players.find(p=>norm(p.n)===norm(o.n));
-  if(e){if(o.p)e.p=o.p;if(o.l)e.l=o.l;u++}else{db.players.push({id:'p'+(seq++).toString(36),n:o.n,p:o.p,l:o.l||2});a++}});
+  if(e){if(o.p){if(o.q){e.q=o.q;e.q2=o.q2}else if(e.p!==o.p)e.q=e.q2=null;e.p=o.p}if(o.l)e.l=o.l;u++}else{db.players.push({id:'p'+(seq++).toString(36),n:o.n,p:o.p,q:o.q||null,q2:o.q2||null,l:o.l||2});a++}});
   db.players.sort(byName);sync();return[a,u]}
-function drawEff(){const L=db.players,u=L.filter(p=>!p.p).length;
-  $('#efft').textContent=L.length?pl(L.length,'joueur')+(u?', dont '+u+' sans poste':''):'Ton effectif est vide';
+function effT(){const L=db.players,u=L.filter(p=>!p.q).length;
+  $('#efft').textContent=L.length?pl(L.length,'joueur')+(u?', '+u+' poste'+(u>1?'s':'')+' à préciser':''):'Ton effectif est vide'}
+function drawEff(){const L=db.players;effT();
   $('#demo').hidden=$('#list').hidden=false;$('#demo').hidden=!!L.length;$('#copyEff').hidden=$('#wipe').hidden=$('#list').hidden=!L.length;
-  $('#list').innerHTML=L.map(p=>`<div class="row" data-id="${p.id}"><input type="text" value="${esc(p.n)}" aria-label="Nom du joueur" maxlength="60"><div class="seg" role="group" aria-label="Poste de ${esc(p.n)}">${[['A','Avant'],['T','3/4']].map(([k,t])=>`<button data-p="${k}" aria-pressed="${p.p===k}">${t}</button>`).join('')}</div><div class="seg" role="group" aria-label="Niveau de ${esc(p.n)}">${[1,2,3].map(k=>`<button data-l="${k}" aria-pressed="${p.l===k}">${k}</button>`).join('')}</div><button class="x" data-del aria-label="Retirer ${esc(p.n)}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div>`).join('')}
+  $('#list').innerHTML=L.map(p=>`<div class="row" data-id="${p.id}"><input type="text" value="${esc(p.n)}" aria-label="Nom du joueur" maxlength="60"><div class="po"><label>Poste<select data-q>${optsP(p.q||(p.p?'g'+p.p:''),1)}</select></label><label>Peut aussi jouer<select data-q2 ${p.q?'':'disabled'}>${optsP(p.q2||'',0)}</select></label></div><div class="seg" role="group" aria-label="Niveau de ${esc(p.n)}">${[1,2,3].map(k=>`<button data-l="${k}" aria-pressed="${p.l===k}">${k}</button>`).join('')}</div><button class="x" data-del aria-label="Retirer ${esc(p.n)}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button></div>`).join('')}
 $('#add').onclick=()=>{const l=parse($('#paste').value);if(!l.length){toast('Écris au moins un nom.');$('#paste').focus();return}
   const[a,u]=addAll(l);$('#paste').value='';draw();toast(pl(a,'joueur')+' ajouté'+(a>1?'s':'')+(u?', '+u+' déjà présent'+(u>1?'s':''):'')+'.')};
-$('#demo').onclick=()=>{addAll(Array.from({length:30},(_,i)=>({n:'Joueur '+String(i+1).padStart(2,'0'),p:i<16?'A':'T',l:[2,3,1,2,2,3,1][i%7]})));draw();toast('30 joueurs fictifs ajoutés.')};
-$('#copyEff').onclick=()=>copy(db.players.map(p=>[p.n,p.p==='A'?'avant':p.p==='T'?'3/4':'',p.l].filter(Boolean).join(' ; ')).join('\n'),'Effectif copié.');
+$('#demo').onclick=()=>{addAll(Array.from({length:30},(_,i)=>({n:'Joueur '+String(i+1).padStart(2,'0'),...(c=>({p:PK[c].g,q:c}))('PI PI PI PI TA TA DL DL DL DL TL TL TL TL TL TL DM DM DO DO CE CE CE CE AI AI AI AI AR AR'.split(' ')[i]),l:[2,3,1,2,2,3,1][i%7]})));draw();toast('30 joueurs fictifs ajoutés.')};
+$('#copyEff').onclick=()=>copy(db.players.map(p=>[p.n,p.q?PK[p.q].n:p.p==='A'?'avant':p.p==='T'?'3/4':'',p.q&&p.q2?PK[p.q2].n:'',p.l].filter(Boolean).join(' ; ')).join('\n'),'Effectif copié.');
 $('#wipe').onclick=()=>{const old=JSON.stringify(db);db.players=[];db.abs={};db.teams=null;db.bench=[];draw();toast('Effectif effacé.','Annuler',()=>{db=JSON.parse(old);draw()})};
 $('#list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const r=b.closest('.row'),p=P(r.dataset.id);
   if('del'in b.dataset){const old=JSON.stringify(db);db.players=db.players.filter(x=>x!==p);delete db.abs[p.id];sync();draw();toast(p.n+' retiré.','Annuler',()=>{db=JSON.parse(old);draw()});return}
-  if(b.dataset.p)p.p=p.p===b.dataset.p?null:b.dataset.p;else p.l=+b.dataset.l;
-  b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.p?x.dataset.p===p.p:+x.dataset.l===p.l)));
+  p.l=+b.dataset.l;
+  b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.l===p.l)));
   save();counts()};
-$('#list').onchange=e=>{const p=P(e.target.closest('.row').dataset.id),v=e.target.value.trim();if(v)p.n=v;else e.target.value=p.n;save()};
+$('#list').onchange=e=>{const p=P(e.target.closest('.row').dataset.id),v=e.target.value.trim(),d=e.target.dataset;
+  if('q'in d){p.q=PK[v]?v:null;p.p=PK[v]?PK[v].g:v?v[1]:null;if(!p.q||p.q2===p.q)p.q2=null;const o=e.target.closest('.po').querySelector('[data-q2]');o.disabled=!p.q;o.value=p.q2||'';save();effT();return}
+  if('q2'in d){if(v===p.q){e.target.value=p.q2||'';return toast('C\'est déjà son poste principal.')}p.q2=v||null;save();return}
+  if(v)p.n=v;else e.target.value=p.n;save()};
 
 /* ---- appel ---- */
 function drawApp(){const a=db.players.length-here().length;
   $('#appt').innerHTML=db.players.length?`<span class="count">${here().length}</span> ${here().length>1?'présents':'présent'}, ${pl(a,'absent')}`:'Ajoute d\'abord tes joueurs dans Effectif';
   $('#allin').hidden=!a;const old=a&&db.date&&db.date!==today();$('#old').hidden=!old;$('#old').textContent='Ces absences datent d\'un autre jour. Pour un nouvel appel, remets tout le monde présent.';
   $('#call').innerHTML=[['A','Avants'],['T','Trois-quarts'],[null,'Sans poste']].map(([k,t])=>{const L=db.players.filter(p=>p.p===k);if(!L.length)return'';
-    return`<h3>${t} : ${L.filter(p=>!db.abs[p.id]).length} sur ${L.length}</h3><div class="tiles">${L.map(p=>{const x=db.abs[p.id];return`<button class="pl${x?' abs':''}" data-id="${p.id}" aria-pressed="${!!x}" aria-label="${esc(p.n)}, absent"><b>${esc(p.n)}</b><small>${x?'Absent':'Présent'}</small></button>`}).join('')}</div>`}).join('')}
+    return`<h3>${t} : ${L.filter(p=>!db.abs[p.id]).length} sur ${L.length}</h3><div class="tiles">${L.map(p=>{const x=db.abs[p.id];return`<button class="pl${x?' abs':''}" data-id="${p.id}" aria-pressed="${!!x}" aria-label="${esc(p.n)}, absent"><b>${esc(p.n)}</b><small>${x?'Absent':'Présent'}${p.p?' · '+gen(p):''}</small></button>`}).join('')}</div>`}).join('')}
 function setAbs(id,x){if(x)db.abs[id]=1;else delete db.abs[id];db.date=today();sync()}
 $('#call').onclick=e=>{const b=e.target.closest('.pl');if(!b)return;const id=b.dataset.id;setAbs(id,!db.abs[id]);draw();$(`.pl[data-id="${id}"]`).focus({preventScroll:true})};
 $('#allin').onclick=()=>{db.abs={};db.date=today();sync();draw()};
@@ -214,7 +227,7 @@ function plan(n,N,rest){const k=Math.floor(n/N),left=n-k*N,exact={t:Array(k).fil
   return exact}
 /* départ au hasard puis échanges deux à deux tant que l'écart avants / niveaux diminue */
 function balance(L,sizes,can){if(sizes.length<2)return[L];
-  const feat=p=>{const v=[p.p==='A'?1:0,p.p==='T'?1:0,p.l,0,0,0,0,0,0];v[2+p.l]=1;if(p.p==='A')v[5+p.l]=1;return v},W=[6,6,4,1,1,1,1,1,1];
+  const feat=p=>{const v=[p.p==='A'?1:0,p.p==='T'?1:0,p.l,0,0,0,0,0,0];v[2+p.l]=1;if(p.p==='A')v[5+p.l]=1;PO.forEach(x=>v.push(p.q===x[0]?1:0));return v},W=[6,6,4,1,1,1,1,1,1,...PO.map(()=>3)];
   const F=new Map(L.map(p=>[p.id,feat(p)])),n=L.length,tot=W.map((_,k)=>L.reduce((s,p)=>s+F.get(p.id)[k],0));
   const G=[];let i=0;sizes.forEach(s=>{G.push(L.slice(i,i+s));i+=s});
   const S=G.map(g=>W.map((_,k)=>g.reduce((s,p)=>s+F.get(p.id)[k],0)));
@@ -234,17 +247,26 @@ function build(L,o){L=shuf(L);let teams=[],bench=[];
 function sizesTxt(t){const c={};t.forEach(s=>c[s]=(c[s]||0)+1);return Object.keys(c).sort((a,b)=>b-a).map(s=>pl(c[s],'équipe')+' de '+s).join(' et ')}
 function preview(){const L=pool(),o=db.opt;let t=[],b=0;const add=n=>{const r=plan(n,o.size,o.rest);t.push(...r.t);b+=r.b;return r.t.length};let miss='';
   if(o.mode==='sep'){const a=L.filter(p=>p.p==='A').length,q=L.filter(p=>p.p==='T').length;b+=L.length-a-q;const ka=add(a),kq=add(q);if(t.length&&(!ka||!kq))miss=' Il n\'y a pas assez '+(ka?'de trois-quarts':'d\'avants')+' pour faire une équipe.'}else add(L.length);
-  const ok=t.length>0;return{ok,txt:!db.players.length?'Ajoute d\'abord tes joueurs dans Effectif.':ok?pl(L.length,'joueur')+' : '+sizesTxt(t)+(b?', '+pl(b,'remplaçant'):'')+'.'+miss+(o.mode!=='sep'&&t.length===1&&b&&L.length>=6?' Pour faire deux équipes, choisis '+Math.floor(L.length/2)+' joueurs ou « Équipe incomplète ».':''):pl(L.length,'joueur')+' avec ces filtres : pas assez pour une équipe de '+o.size+'.'}}
+  const nq=o.posts.length?here().filter(p=>!p.q&&o.lv.includes(p.l)).length:0;if(nq)miss+=' '+pl(nq,'présent')+' sans poste précis '+(nq>1?'ne sont pas comptés.':'n\'est pas compté.');
+  const ok=t.length>0;return{ok,txt:!db.players.length?'Ajoute d\'abord tes joueurs dans Effectif.':ok?pl(L.length,'joueur')+' : '+sizesTxt(t)+(b?', '+pl(b,'remplaçant'):'')+'.'+miss+(o.mode!=='sep'&&t.length===1&&b&&L.length>=6?' Pour faire deux équipes, choisis '+Math.floor(L.length/2)+' joueurs ou « Équipe incomplète ».':''):pl(L.length,'joueur')+' avec ces filtres : pas assez pour une équipe de '+o.size+'.'+miss}}
 function make(){const r=build(pool(),db.opt);if(!r.teams.length)return;db.teams=r.teams.map(g=>g.map(p=>p.id));db.bench=r.bench.map(p=>p.id);sel=null;draw();$('#tools').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 const nameT=i=>COL[i]?COL[i][0]:'Équipe '+(i+1);
-const ord=ids=>ids.map(P).filter(Boolean).sort((a,b)=>(a.p||'Z').localeCompare(b.p||'Z')||byName(a,b));
+const rk=p=>p.q?PK[p.q].i:p.p==='A'?3.5:p.p==='T'?8.5:9;
+const ord=ids=>ids.map(P).filter(Boolean).sort((a,b)=>rk(a)-rk(b)||byName(a,b));
+/* postes d'un XV que l'équipe ne peut pas couvrir, en comptant les deuxièmes postes */
+function lack(L){const S=PO.flatMap(x=>Array(x[4]).fill(x[0])),own=Array(S.length).fill(null);
+  const put=(p,seen)=>S.some((c,i)=>{if(seen.has(i)||(c!==p.q&&c!==p.q2))return false;seen.add(i);if(!own[i]||put(own[i],seen)){own[i]=p;return true}return false});
+  L.forEach(p=>p.q&&put(p,new Set()));const m={};S.forEach((c,i)=>{if(!own[i])m[c]=(m[c]||0)+1});
+  return PO.filter(x=>m[x[0]]).map(x=>(m[x[0]]>1?m[x[0]]+' ':'')+(m[x[0]]>1?x[3]:x[2]).toLowerCase()).join(', ')}
 function drawOpts(){const o=db.opt;$('#szo').textContent=$('#sz').value=o.size;$('#minus').disabled=o.size<=3;$('#plus').disabled=o.size>=15;
-  $$('[data-o]').forEach(s=>s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(o[s.dataset.o]===b.dataset.x))));
+  $$('[data-o]').forEach(s=>s.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(o[s.dataset.o]===b.dataset.x&&!(s.dataset.o==='pos'&&o.posts.length)))));
+  $('#posts').innerHTML=PO.map(x=>`<button data-x="${x[0]}" aria-pressed="${o.posts.includes(x[0])}">${x[3]} <small>${here().filter(p=>p.q===x[0]&&o.lv.includes(p.l)).length}</small></button>`).join('');
   $$('#lv button').forEach(b=>b.setAttribute('aria-pressed',String(o.lv.includes(+b.dataset.x))));$('#prev').textContent=preview().txt}
+function miss(L,bench){if(bench||L.length!==15)return'';const u=L.filter(p=>!p.q).length;if(u)return'<br>'+pl(u,'poste')+' à préciser pour vérifier le XV';const m=lack(L);return m?'<br><b class="ko">Il manque : '+m+'</b>':'<br>Tous les postes du XV sont couverts'}
 function drawTeams(){const T=db.teams,s=db.opt.show;$('#tools').hidden=$('#tip').hidden=!T;$('#lvl').textContent=s?'Masquer les niveaux':'Voir les niveaux';
   if(!T){$('#teams').innerHTML='';return}
   const card=(ids,i,bench)=>{const L=ord(ids),c=bench?['Remplaçants','var(--soft)','var(--ink)']:[nameT(i),...(COL[i]||['','#55645a','#fff']).slice(1)],a=L.filter(p=>p.p==='A').length,q=L.filter(p=>p.p==='T').length,u=L.length-a-q,can=sel&&!ids.includes(sel);
-    return`<article class="team" style="--c:${c[1]};--f:${c[2]}"><header><b>${c[0]}</b><span>${pl(L.length,'joueur')}</span></header><ul>${L.map(p=>`<li><button data-id="${p.id}" class="${sel===p.id?'sel':''}" aria-pressed="${sel===p.id}">${esc(p.n)}<span>${p.p==='A'?'Avant':p.p==='T'?'3/4':'Poste ?'}${s?' · niv. '+p.l:''}</span></button></li>`).join('')}</ul>${can?`<button class="btn here" data-to="${bench?-1:i}">Déplacer ici</button>`:''}<footer>${pl(a,'avant')}, ${q} trois-quarts${u?', '+u+' sans poste':''}${s&&L.length?'<br>Niveau moyen '+(L.reduce((x,p)=>x+p.l,0)/L.length).toFixed(1).replace('.',','):''}</footer></article>`};
+    return`<article class="team" style="--c:${c[1]};--f:${c[2]}"><header><b>${c[0]}</b><span>${pl(L.length,'joueur')}</span></header><ul>${L.map(p=>`<li><button data-id="${p.id}" class="${sel===p.id?'sel':''}" aria-pressed="${sel===p.id}">${esc(p.n)}<span>${gen(p)}${s?' · niv. '+p.l:''}</span></button></li>`).join('')}</ul>${can?`<button class="btn here" data-to="${bench?-1:i}">Déplacer ici</button>`:''}<footer>${pl(a,'avant')}, ${q} trois-quarts${u?', '+u+' sans poste':''}${miss(L,bench)}${s&&L.length?'<br>Niveau moyen '+(L.reduce((x,p)=>x+p.l,0)/L.length).toFixed(1).replace('.',','):''}</footer></article>`};
   $('#teams').innerHTML=T.map((g,i)=>card(g,i)).join('')+(db.bench.length||sel?card(db.bench,0,true):'')}
 const box=id=>[...db.teams,db.bench].find(g=>g.includes(id));
 $('#teams').onclick=e=>{if(document.body.classList.contains('show'))return;const b=e.target.closest('button');if(!b)return;
@@ -253,7 +275,8 @@ $('#teams').onclick=e=>{if(document.body.classList.contains('show'))return;const
   draw()};
 $('#sz').oninput=e=>{db.opt.size=+e.target.value;save();drawOpts();dock()};
 $('#minus').onclick=()=>{db.opt.size--;save();drawOpts();dock()};$('#plus').onclick=()=>{db.opt.size++;save();drawOpts();dock()};
-$$('[data-o] button').forEach(b=>b.onclick=()=>{db.opt[b.parentNode.dataset.o]=b.dataset.x;save();drawOpts();dock()});
+$('#posts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset.x,l=db.opt.posts;db.opt.posts=l.includes(x)?l.filter(y=>y!==x):[...l,x];if(!db.opt.posts.length)db.opt.pos='';save();drawOpts();dock();$(`#posts [data-x=${x}]`).focus({preventScroll:true})};
+$$('[data-o] button').forEach(b=>b.onclick=()=>{if(b.parentNode.dataset.o==='pos')db.opt.posts=[];db.opt[b.parentNode.dataset.o]=b.dataset.x;save();drawOpts();dock()});
 $$('#lv button').forEach(b=>b.onclick=()=>{const x=+b.dataset.x,l=db.opt.lv;if(l.includes(x)){if(l.length===1)return toast('Garde au moins un niveau.');db.opt.lv=l.filter(y=>y!==x)}else l.push(x);save();drawOpts();dock()});
 $('#lvl').onclick=()=>{db.opt.show=!db.opt.show;draw()};
 $('#share').onclick=()=>copy(db.teams.map((g,i)=>nameT(i)+' ('+g.length+')\n'+ord(g).map(p=>'- '+p.n).join('\n')).join('\n\n')+(db.bench.length?'\n\nRemplaçants\n'+ord(db.bench).map(p=>'- '+p.n).join('\n'):''),'Équipes copiées, sans les niveaux. Colle-les dans ton message.');
