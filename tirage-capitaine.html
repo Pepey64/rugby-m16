@@ -28,12 +28,16 @@ button:hover,.btn:hover{border-color:var(--green)}
 :focus-visible{outline:3px solid var(--green);outline-offset:2px}
 .main{background:var(--green);border-color:var(--green);color:var(--on);width:100%}
 .stack{display:grid;gap:10px}
-.draws{display:grid;gap:12px;margin-bottom:16px}
-.draw{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:16px 18px}
+.draws{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+#scene{display:block;width:100%;max-height:62vh;border-radius:12px;margin-bottom:10px;background:#16324a}
+#mur text{font:700 13px "Saira Condensed","Arial Narrow",Arial,sans-serif;fill:#14231a;text-anchor:middle}
+#mur .fond{fill:#f3f5f1}
+#mur .touche .fond{fill:#ffd23f;stroke:#fff;stroke-width:3}
+#mur .pris{opacity:.4}
+.draw{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px}
 .draw.done{border-color:var(--green)}
 .role{font-weight:700;color:var(--muted)}
-.club{font-size:clamp(1.8rem,8vw,2.6rem);line-height:1.1;min-height:1.1em}
-.rolling .club{opacity:.55}
+.club{font-size:clamp(1.4rem,6vw,2rem);line-height:1.1;min-height:2.2em}
 table{width:100%;border-collapse:collapse}
 th,td{text-align:left;padding:9px 8px 9px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;vertical-align:top}
 th{color:var(--muted)}
@@ -53,13 +57,23 @@ textarea{min-height:230px}
     <p class="note">Ton pseudo n'y est pas ? Demande à l'organisateur de t'ajouter et de renvoyer un lien.</p></section>
   <section id="resultat" hidden>
     <h2 id="qui" tabindex="-1"></h2>
+    <svg id="scene" viewBox="0 0 360 330" aria-hidden="true">
+      <rect width="360" height="330" fill="#16324a"/>
+      <path d="M0 232H360V330H0z" fill="#1f6b3a"/><path d="M0 252H360V276H0zM0 304H360V330H0z" fill="#237540"/>
+      <g id="mur"></g>
+      <g stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M36 8V246M324 8V246M36 212H324"/></g>
+      <g stroke="#c8102e" stroke-width="13" stroke-linecap="round"><path d="M36 222V246M324 222V246"/></g>
+      <path d="M170 316l4-9h12l4 9z" fill="#e8a33d"/>
+      <g id="ballon"><ellipse rx="14" ry="21" fill="#f6efe0" stroke="#14231a" stroke-width="2"/><path d="M-13 -7Q0 -2 13 -7M-13 7Q0 2 13 7" fill="none" stroke="#c8102e" stroke-width="3"/><path d="M0 -4V4" stroke="#14231a" stroke-width="2"/></g>
+    </svg>
+    <button class="main" id="botter"></button>
     <div class="draws">
-      <div class="draw" id="dc"><div class="role">Capitaine à prendre chez</div><div class="club"></div></div>
-      <div class="draw" id="ds"><div class="role">Supersub à prendre chez</div><div class="club"></div></div>
+      <div class="draw" id="dc"><div class="role">Capitaine chez</div><div class="club"></div></div>
+      <div class="draw" id="ds"><div class="role">Supersub chez</div><div class="club"></div></div>
     </div>
     <p id="annonce" role="status" class="note"></p>
-    <div class="stack" id="actions" hidden>
-      <button class="main" id="envoyer">Envoyer mon tirage sur WhatsApp</button>
+    <div class="stack">
+      <button class="main" id="envoyer" hidden>Envoyer mon tirage sur WhatsApp</button>
       <button id="retour">Changer de joueur</button>
     </div>
   </section>
@@ -97,22 +111,53 @@ function coder(c){let s="";for(const b of new TextEncoder().encode([c.j,c.x,...c
 function decoder(h){try{const s=atob(h.replace(/-/g,"+").replace(/_/g,"/"));const[j,x,...p]=new TextDecoder("utf-8",{fatal:true}).decode(Uint8Array.from(s,c=>c.charCodeAt(0))).split("\n");return +j>=1&&+j<=26&&Object.hasOwn(CLUBS,x)&&p.length?{j:+j,x,p}:null}catch(e){return null}}
 const wa=t=>"https://wa.me/?text="+encodeURIComponent(t);
 const base=location.href.split("#")[0];
-let cfg,timer,actuel;
+let cfg,actuel,essai=0,vol=0;
 
-function montrer(nom){
-  clearInterval(timer);actuel=nom;
-  const res=tirage(cfg,nom),b=[$("dc"),$("ds")],noms=Object.keys(CLUBS).filter(k=>k!==cfg.x).map(k=>CLUBS[k]);
-  $("choix").hidden=true;$("resultat").hidden=false;$("actions").hidden=true;$("annonce").textContent="";
-  $("qui").textContent=nom+", voici ton tirage";$("qui").focus();
-  const fin=i=>{b[i].className="draw done";b[i].lastElementChild.textContent=res[i]};
-  const bout=()=>{$("annonce").textContent=`Capitaine : ${res[0]}. Supersub : ${res[1]}.`;$("actions").hidden=false};
-  if(matchMedia("(prefers-reduced-motion:reduce)").matches){fin(0);fin(1);return bout()}
-  b.forEach(e=>e.className="draw rolling");let n=0;
-  const pas=()=>{n++;for(let i=0;i<2;i++){if(n<(i?34:18))b[i].lastElementChild.textContent=noms[(n*5+i*3)%noms.length];else if(!b[i].classList.contains("done"))fin(i)}if(n>=34){clearInterval(timer);bout()}};
-  pas();timer=setInterval(pas,80);
+const COUL={ab:"#5fb4e5",ubb:"#6d1a36",co:"#2b6cb0",asm:"#f2b705",sr:"#111",lou:"#d0202e",mhr:"#1d3c78",sp:"#1f7a4d",usap:"#c8102e",r92:"#8fc6ea",sfp:"#e0368c",rct:"#b00020",st:"#c8102e",rcv:"#1b4f9c"};
+let cibles={};
+function poser(x,y,k,a){$("ballon").setAttribute("transform",`translate(${x} ${y}) rotate(${a}) scale(${k})`)}
+// Le mur des 13 clubs, visible entre les perches
+function mur(){
+  cibles={};const NS="http://www.w3.org/2000/svg",el=(n,a)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e};
+  $("mur").replaceChildren(...Object.keys(CLUBS).filter(k=>k!==cfg.x).map((k,i)=>{
+    const x=i===12?137:46+(i%3)*91,y=10+Math.floor(i/3)*39,g=el("g",{});
+    const t=el("text",{x:x+46,y:y+21});t.textContent=CLUBS[k];
+    g.append(el("rect",{class:"fond",x,y,width:86,height:33,rx:4}),el("rect",{x,y,width:7,height:33,rx:3,fill:COUL[k]}),t);
+    cibles[CLUBS[k]]={g,t,x:x+46,y:y+17};return g}));
+  for(const c of Object.values(cibles))if(c.t.getComputedTextLength()>74){c.t.setAttribute("textLength",74);c.t.setAttribute("lengthAdjust","spacingAndGlyphs")}
 }
+function preparer(){
+  poser(180,290,1,0);$("botter").disabled=false;$("botter").hidden=essai>1;$("envoyer").hidden=essai<2;
+  $("botter").textContent=essai?"Botter pour mon supersub":"Botter pour mon capitaine";
+}
+function montrer(nom){
+  vol++;actuel=nom;essai=0;$("choix").hidden=true;$("resultat").hidden=false;$("annonce").textContent="";
+  $("qui").textContent=nom+", à toi de botter";
+  for(const d of["dc","ds"]){$(d).className="draw";$(d).lastElementChild.textContent=""}
+  mur();preparer();$("qui").focus();$("qui").scrollIntoView();
+}
+$("botter").onclick=()=>{
+  // Le club est fixé par le tirage : le ballon ne fait que le révéler
+  const res=tirage(cfg,actuel),club=res[essai],c=cibles[club],moi=++vol,d=$(essai?"ds":"dc");
+  $("botter").disabled=true;
+  if(essai)cibles[res[0]].g.setAttribute("class","pris");
+  const fini=()=>{
+    c.g.setAttribute("class","touche");$("mur").append(c.g);
+    d.className="draw done";d.lastElementChild.textContent=club;
+    $("annonce").textContent=(essai?"Supersub : ":"Capitaine : ")+club;essai++;
+  };
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){fini();return preparer()}
+  const t0=performance.now(),D=1700,R=900,cx=180+(c.x<180?130:-130),cy=c.y-90;let touche=false;
+  const image=t=>{
+    if(moi!==vol)return;const e=t-t0;
+    if(e<D){const u=1-Math.pow(1-Math.max(0,e)/D,1.6),v=1-u;poser(v*v*180+2*u*v*cx+u*u*c.x,v*v*290+2*u*v*cy+u*u*c.y,1-.5*u,u*1080)}
+    else if(e<D+R){if(!touche){touche=true;fini()}const w=(e-D)/R;poser(c.x+(c.x<180?22:-22)*w,c.y-60*w+(300-c.y)*w*w,.5,w*400)}
+    else return preparer();
+    requestAnimationFrame(image)};
+  requestAnimationFrame(image);
+};
 function init(){
-  clearInterval(timer);const h=location.hash.slice(1);cfg=h?decoder(h):null;
+  vol++;const h=location.hash.slice(1);cfg=h?decoder(h):null;
   $("joueur").hidden=!cfg;$("orga").hidden=!!cfg;$("resultat").hidden=true;$("choix").hidden=false;
   $("tous").hidden=true;$("voir").setAttribute("aria-expanded","false");$("voir").textContent="Voir les tirages de toute la ligue";
   if(cfg){
@@ -125,7 +170,7 @@ function init(){
     $("sous").textContent=h?"Ce lien est incomplet. Redemande-le, ou prépare un nouveau tirage ici.":"Prépare le tirage de la journée, puis partage le lien à ta ligue.";
   }
 }
-$("retour").onclick=()=>{$("resultat").hidden=true;$("choix").hidden=false};
+$("retour").onclick=()=>{vol++;$("resultat").hidden=true;$("choix").hidden=false};
 $("voir").onclick=()=>{const o=$("tous").hidden;$("tous").hidden=!o;$("voir").setAttribute("aria-expanded",o);$("voir").textContent=o?"Masquer les tirages":"Voir les tirages de toute la ligue"};
 $("envoyer").onclick=()=>{const r=tirage(cfg,actuel);open(wa(`🏉 J${cfg.j}, tirage de ${actuel}\nCapitaine : ${r[0]}\nSupersub : ${r[1]}`),"_blank","noopener")};
 for(let j=1;j<=26;j++)$("fj").add(new Option("Journée "+j,j));
