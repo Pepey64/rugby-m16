@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tirage capitaine et supersub</title>
+<meta property="og:title" content="Tirage capitaine et supersub">
+<meta property="og:description" content="Touche ton pseudo : le sort désigne le club de ton capitaine et celui de ton supersub.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{--bg:#f3f5f1;--ink:#14231a;--muted:#5b6b60;--card:#fff;--line:#cfd8ce;--green:#1f6b3a;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1712;--ink:#e8efe9;--muted:#9fb0a4;--card:#17221b;--line:#33463a;--green:#4fbf73;--on:#0f1712}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.5 "Atkinson Hyperlegible",system-ui,sans-serif}
+header{background:repeating-linear-gradient(90deg,#1f6b3a 0 60px,#237540 60px 120px);color:#fff;padding:28px 16px}
+.wrap{max-width:680px;margin:0 auto}
+main{padding:24px 16px 48px}
+h1,h2,.club,button,.btn{font-family:"Saira Condensed",sans-serif;font-weight:800}
+h1{font-size:clamp(2.1rem,9vw,3.2rem);line-height:1;margin:0 0 8px}
+h2{font-size:1.6rem;line-height:1.15;margin:0 0 12px}
+header p{margin:0}
+section{margin-bottom:32px}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+button,.btn{font-size:1.2rem;min-height:52px;padding:8px 16px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;overflow-wrap:anywhere;text-align:center;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button:hover,.btn:hover{border-color:var(--green)}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.main{background:var(--green);border-color:var(--green);color:var(--on);width:100%}
+.stack{display:grid;gap:10px}
+.draws{display:grid;gap:12px;margin-bottom:16px}
+.draw{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:16px 18px}
+.draw.done{border-color:var(--green)}
+.role{font-weight:700;color:var(--muted)}
+.club{font-size:clamp(1.8rem,8vw,2.6rem);line-height:1.1;min-height:1.1em}
+.rolling .club{opacity:.55}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:9px 8px 9px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;vertical-align:top}
+th{color:var(--muted)}
+label{display:block;font-weight:700;margin-bottom:16px}
+select,textarea,input{display:block;width:100%;margin-top:4px;font:inherit;padding:11px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+textarea{min-height:230px}
+#annonce{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.note{color:var(--muted);margin:8px 0 0}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1 id="titre">Capitaine et supersub</h1><p id="sous"></p></div></header>
+<main class="wrap">
+
+<div id="joueur" hidden>
+  <section id="choix"><h2>Qui es-tu ?</h2><div class="names" id="noms"></div>
+    <p class="note">Ton pseudo n'y est pas ? Demande à l'organisateur de t'ajouter et de renvoyer un lien.</p></section>
+  <section id="resultat" hidden>
+    <h2 id="qui" tabindex="-1"></h2>
+    <div class="draws">
+      <div class="draw" id="dc"><div class="role">Capitaine à prendre chez</div><div class="club"></div></div>
+      <div class="draw" id="ds"><div class="role">Supersub à prendre chez</div><div class="club"></div></div>
+    </div>
+    <p id="annonce" role="status" class="note"></p>
+    <div class="stack" id="actions" hidden>
+      <button class="main" id="envoyer">Envoyer mon tirage sur WhatsApp</button>
+      <button id="retour">Changer de joueur</button>
+    </div>
+  </section>
+  <section><button id="voir" aria-expanded="false" style="width:100%">Voir les tirages de toute la ligue</button>
+    <div id="tous" hidden style="margin-top:12px"><table><thead><tr><th>Joueur</th><th>Capitaine</th><th>Supersub</th></tr></thead><tbody id="lignes"></tbody></table></div>
+    <p class="note">Un seul tirage par joueur et par journée. Recharger la page ou changer de téléphone donne le même résultat.</p></section>
+</div>
+
+<form id="orga" hidden>
+  <h2>Préparer une journée</h2>
+  <label>Journée<select id="fj"></select></label>
+  <label>Club interdit (adversaire de l'Aviron Bayonnais)<select id="fx" required></select></label>
+  <label>Pseudos des joueurs, un par ligne<textarea id="fp" required></textarea></label>
+  <p id="err" role="alert"></p>
+  <div class="stack"><button class="main">Créer le lien du tirage</button></div>
+  <div id="sortie" hidden style="margin-top:20px"><label>Lien à partager<input id="lien" readonly></label>
+    <div class="stack"><a class="btn" id="partager" target="_blank" rel="noopener">Partager sur WhatsApp</a><a class="btn" id="ouvrir">Ouvrir le tirage</a></div></div>
+</form>
+</main>
+<script>
+const CLUBS={ab:"Aviron Bayonnais",ubb:"Bordeaux-Bègles",co:"Castres",asm:"Clermont",sr:"La Rochelle",lou:"Lyon",mhr:"Montpellier",sp:"Pau",usap:"Perpignan",r92:"Racing 92",sfp:"Stade Français",rct:"Toulon",st:"Stade Toulousain",rcv:"Vannes"};
+// Adversaires de Bayonne préremplis (saison 2026-2027), modifiables dans le formulaire
+const ADV={14:"st",15:"rct",16:"lou"};
+const SAISON="2026-2027",$=i=>document.getElementById(i);
+const cle=s=>s.normalize("NFKC").trim().toLowerCase().replace(/\s+/g," ");
+function graine(s){let h=2166136261;for(const b of new TextEncoder().encode(s))h=Math.imul(h^b,16777619);return h>>>0}
+function alea(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+// Le tirage dépend seulement de la saison, de la journée, du club interdit et du pseudo
+function tirage(c,nom){
+  const l=Object.keys(CLUBS).filter(k=>k!==c.x),r=alea(graine([SAISON,c.j,c.x,cle(nom)].join("|")));
+  const cap=l.splice(Math.floor(r()*l.length),1)[0];
+  return[CLUBS[cap],CLUBS[l[Math.floor(r()*l.length)]]];
+}
+function coder(c){let s="";for(const b of new TextEncoder().encode([c.j,c.x,...c.p].join("\n")))s+=String.fromCharCode(b);return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function decoder(h){try{const s=atob(h.replace(/-/g,"+").replace(/_/g,"/"));const[j,x,...p]=new TextDecoder("utf-8",{fatal:true}).decode(Uint8Array.from(s,c=>c.charCodeAt(0))).split("\n");return +j>=1&&+j<=26&&Object.hasOwn(CLUBS,x)&&p.length?{j:+j,x,p}:null}catch(e){return null}}
+const wa=t=>"https://wa.me/?text="+encodeURIComponent(t);
+const base=location.href.split("#")[0];
+let cfg,timer,actuel;
+
+function montrer(nom){
+  clearInterval(timer);actuel=nom;
+  const res=tirage(cfg,nom),b=[$("dc"),$("ds")],noms=Object.keys(CLUBS).filter(k=>k!==cfg.x).map(k=>CLUBS[k]);
+  $("choix").hidden=true;$("resultat").hidden=false;$("actions").hidden=true;$("annonce").textContent="";
+  $("qui").textContent=nom+", voici ton tirage";$("qui").focus();
+  const fin=i=>{b[i].className="draw done";b[i].lastElementChild.textContent=res[i]};
+  const bout=()=>{$("annonce").textContent=`Capitaine : ${res[0]}. Supersub : ${res[1]}.`;$("actions").hidden=false};
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){fin(0);fin(1);return bout()}
+  b.forEach(e=>e.className="draw rolling");let n=0;
+  const pas=()=>{n++;for(let i=0;i<2;i++){if(n<(i?34:18))b[i].lastElementChild.textContent=noms[(n*5+i*3)%noms.length];else if(!b[i].classList.contains("done"))fin(i)}if(n>=34){clearInterval(timer);bout()}};
+  pas();timer=setInterval(pas,80);
+}
+function init(){
+  clearInterval(timer);const h=location.hash.slice(1);cfg=h?decoder(h):null;
+  $("joueur").hidden=!cfg;$("orga").hidden=!!cfg;$("resultat").hidden=true;$("choix").hidden=false;
+  $("tous").hidden=true;$("voir").setAttribute("aria-expanded","false");$("voir").textContent="Voir les tirages de toute la ligue";
+  if(cfg){
+    $("titre").textContent="Journée "+cfg.j+" : capitaine et supersub";
+    $("sous").textContent=`Le sort choisit parmi 13 clubs. Interdit cette semaine : ${CLUBS[cfg.x]}.`;
+    $("noms").replaceChildren(...cfg.p.map(n=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>montrer(n);return b}));
+    $("lignes").replaceChildren(...cfg.p.map(n=>{const tr=document.createElement("tr");for(const v of[n,...tirage(cfg,n)]){const td=document.createElement("td");td.textContent=v;tr.append(td)}return tr}));
+  }else{
+    $("titre").textContent="Capitaine et supersub";
+    $("sous").textContent=h?"Ce lien est incomplet. Redemande-le, ou prépare un nouveau tirage ici.":"Prépare le tirage de la journée, puis partage le lien à ta ligue.";
+  }
+}
+$("retour").onclick=()=>{$("resultat").hidden=true;$("choix").hidden=false};
+$("voir").onclick=()=>{const o=$("tous").hidden;$("tous").hidden=!o;$("voir").setAttribute("aria-expanded",o);$("voir").textContent=o?"Masquer les tirages":"Voir les tirages de toute la ligue"};
+$("envoyer").onclick=()=>{const r=tirage(cfg,actuel);open(wa(`🏉 J${cfg.j}, tirage de ${actuel}\nCapitaine : ${r[0]}\nSupersub : ${r[1]}`),"_blank","noopener")};
+for(let j=1;j<=26;j++)$("fj").add(new Option("Journée "+j,j));
+$("fx").add(new Option("Choisir un club",""));
+for(const k in CLUBS)if(k!=="ab")$("fx").add(new Option(CLUBS[k],k));
+$("fj").value=14;$("fx").value="st";
+$("fj").onchange=()=>{$("fx").value=ADV[$("fj").value]||""};
+$("orga").oninput=()=>{$("sortie").hidden=true};
+try{$("fp").value=localStorage.getItem("tirage-pseudos")||""}catch(e){}
+$("orga").onsubmit=e=>{
+  e.preventDefault();const vus=new Set,p=$("fp").value.split("\n").map(s=>s.trim().replace(/\s+/g," ")).filter(s=>s&&!vus.has(cle(s))&&vus.add(cle(s)));
+  $("err").textContent=p.length?"":"Ajoute au moins un pseudo.";if(!p.length)return;
+  try{localStorage.setItem("tirage-pseudos",p.join("\n"))}catch(e){}
+  const c={j:+$("fj").value,x:$("fx").value,p},u=base+"#"+coder(c);
+  $("lien").value=u;$("ouvrir").href=u;$("partager").href=wa(`🏉 J${c.j} : tire au sort le club de ton capitaine et de ton supersub.\nClub interdit : ${CLUBS[c.x]}\n${u}`);$("sortie").hidden=false;
+};
+onhashchange=init;init();
+</script>
+</body>
+</html>
