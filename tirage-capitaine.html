@@ -63,18 +63,21 @@ button:disabled{opacity:.5;cursor:default}
     <p>Les trois joueurs les plus cités devront botter, et suivre le tirage au sort.</p>
     <div class="names" id="candidats"></div>
     <p id="compte" role="status"></p>
-    <div class="stack"><button class="main" id="voter" disabled>Envoyer mon vote sur WhatsApp</button>
+    <div class="stack"><button class="main" id="voter" disabled>Envoyer mon vote à Peyo</button>
       <button id="vretour">Changer de votant</button></div>
-    <p class="note">Envoie le message dans le groupe de la ligue, sans modifier le code entre crochets : c'est lui qui est compté. Tu t'es trompé ? Revote, seul ton dernier vote compte.</p>
+    <p class="note">Envoie-le en privé à Peyo, pas dans le groupe, et sans modifier le code entre crochets. Tous les votes seront dévoilés en même temps, après le dépouillement. Tu t'es trompé ? Revote, seul ton dernier vote compte.</p>
   </section>
-  <section><button id="vdep" aria-expanded="false" style="width:100%">Dépouiller les votes</button>
+  <section><button id="vdep" aria-expanded="false" style="width:100%">Dépouiller les votes (organisateur)</button>
     <div id="urne" hidden style="margin-top:16px">
-      <label>Messages de vote copiés depuis WhatsApp<textarea id="bul" placeholder="Colle ici toute la conversation, le tri se fait tout seul."></textarea></label>
+      <label>Messages de vote copiés depuis WhatsApp<textarea id="bul" placeholder="Colle ici les messages reçus, le tri se fait tout seul."></textarea></label>
       <div id="etat" role="status"></div>
       <table id="scores" hidden><thead><tr><th>Joueur</th><th>Voix</th></tr></thead><tbody id="slignes"></tbody></table>
       <div class="stack" style="margin-top:16px"><button class="main" id="clore" disabled>Clore le vote</button></div>
-      <div id="vsortie" hidden style="margin-top:20px"><h2 id="velus"></h2><label>Lien du tirage des trois élus<input id="vlien" readonly></label>
-        <div class="stack"><a class="btn" id="vpartager" target="_blank" rel="noopener">Partager sur WhatsApp</a><a class="btn" id="vouvrir">Ouvrir le tirage</a></div></div>
+      <div id="vsortie" hidden style="margin-top:20px"><h2 id="velus"></h2><p>Envoie d'abord le détail pour que chacun vérifie son vote. Partage le tirage quand tout le monde est d'accord.</p>
+        <label>Détail des votes<textarea id="vdetail" readonly></textarea></label>
+        <div class="stack" style="margin-bottom:24px"><a class="btn main" id="vverif" target="_blank" rel="noopener">1. Envoyer le détail des votes</a></div>
+        <label>Lien du tirage des trois élus<input id="vlien" readonly></label>
+        <div class="stack"><a class="btn" id="vpartager" target="_blank" rel="noopener">2. Partager le tirage</a><a class="btn" id="vouvrir">Ouvrir le tirage</a></div></div>
     </div></section>
 </div>
 
@@ -155,7 +158,7 @@ function depouiller(c,txt){
     if(b.has(v))q.doubles++;b.set(v,ch)}
   const s=graine([...b].sort((a,b)=>a[0]-b[0]).map(([v,ch])=>v+":"+ch).join("|")).toString(36);
   const r=c.p.map((n,i)=>[n,[...b.values()].filter(ch=>ch.includes(i)).length,alea(graine(s+"|"+cle(n)))()]).sort((a,b)=>b[1]-a[1]||a[2]-b[2]);
-  return{...q,s,r,n:b.size,manque:c.p.filter((_,i)=>!b.has(i))}
+  return{...q,b,s,r,n:b.size,manque:c.p.filter((_,i)=>!b.has(i))}
 }
 const wa=t=>"https://wa.me/?text="+encodeURIComponent(t);
 const base=location.href.split("#")[0];
@@ -239,6 +242,9 @@ $("clore").onclick=()=>{
   const e=bilan.r.slice(0,3).map(a=>a[0]),u=base+"#e."+enc([cfg.j,cfg.x,bilan.s,bilan.n,...bilan.r.map(a=>a[0]+"\t"+a[1])]);
   $("velus").textContent="Au pied : "+liste(e);$("vlien").value=u;$("vouvrir").href=u;
   $("vpartager").href=wa(`🏉 J${cfg.j} : la ligue a voté !\nAu pied : ${liste(e)}.\nÀ vous de botter pour connaître le club de votre capitaine et de votre supersub.\nClub interdit : ${CLUBS[cfg.x]}\n${u}`);
+  // Détail nominatif : un votant par ligne, dans l'ordre de la liste
+  const t=[`🗳️ J${cfg.j} : résultat du vote`,"",...cfg.p.map((n,i)=>`• ${n} : `+(bilan.b.has(i)?liste(bilan.b.get(i).map(k=>cfg.p[k])):"pas de vote")),"","Voix : "+bilan.r.filter(a=>a[1]).map(a=>a[0]+" "+a[1]).join(", "),"",`🏉 Au pied : ${liste(e)}.`+(egalite(bilan.r)?" Égalité pour la troisième place, départagée par le sort.":""),"Vérifiez votre ligne et dites-le-moi s'il y a une erreur. Le lien du tirage arrive ensuite."].join("\n");
+  $("vdetail").value=t;$("vverif").href=wa(t);
   $("vsortie").hidden=false;$("velus").scrollIntoView();
 };
 function init(){
