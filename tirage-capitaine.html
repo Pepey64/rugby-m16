@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tirage capitaine et supersub</title>
 <meta property="og:title" content="Tirage capitaine et supersub">
-<meta property="og:description" content="Touche ton pseudo : le sort désigne le club de ton capitaine et celui de ton supersub.">
+<meta property="og:description" content="La ligue vote pour trois joueurs. Le sort leur impose le club de leur capitaine et celui de leur supersub.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
 <style>
@@ -45,6 +45,9 @@ label{display:block;font-weight:700;margin-bottom:16px}
 select,textarea,input{display:block;width:100%;margin-top:4px;font:inherit;padding:11px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
 textarea{min-height:230px}
 #annonce{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.names button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--on)}
+button:disabled{opacity:.5;cursor:default}
+.elus{font-weight:700}
 .note{color:var(--muted);margin:8px 0 0}
 </style>
 </head>
@@ -52,9 +55,32 @@ textarea{min-height:230px}
 <header><div class="wrap"><h1 id="titre">Capitaine et supersub</h1><p id="sous"></p></div></header>
 <main class="wrap">
 
-<div id="joueur" hidden>
-  <section id="choix"><h2>Qui es-tu ?</h2><div class="names" id="noms"></div>
+<div id="vote" hidden>
+  <section id="v1"><h2>Qui vote ?</h2><div class="names" id="votants"></div>
     <p class="note">Ton pseudo n'y est pas ? Demande à l'organisateur de t'ajouter et de renvoyer un lien.</p></section>
+  <section id="v2" hidden>
+    <h2 id="vqui" tabindex="-1"></h2>
+    <p>Les trois joueurs les plus cités devront botter, et suivre le tirage au sort.</p>
+    <div class="names" id="candidats"></div>
+    <p id="compte" role="status"></p>
+    <div class="stack"><button class="main" id="voter" disabled>Envoyer mon vote sur WhatsApp</button>
+      <button id="vretour">Changer de votant</button></div>
+    <p class="note">Envoie le message dans le groupe de la ligue, sans modifier le code entre crochets : c'est lui qui est compté. Tu t'es trompé ? Revote, seul ton dernier vote compte.</p>
+  </section>
+  <section><button id="vdep" aria-expanded="false" style="width:100%">Dépouiller les votes</button>
+    <div id="urne" hidden style="margin-top:16px">
+      <label>Messages de vote copiés depuis WhatsApp<textarea id="bul" placeholder="Colle ici toute la conversation, le tri se fait tout seul."></textarea></label>
+      <div id="etat" role="status"></div>
+      <table id="scores" hidden><thead><tr><th>Joueur</th><th>Voix</th></tr></thead><tbody id="slignes"></tbody></table>
+      <div class="stack" style="margin-top:16px"><button class="main" id="clore" disabled>Clore le vote</button></div>
+      <div id="vsortie" hidden style="margin-top:20px"><h2 id="velus"></h2><label>Lien du tirage des trois élus<input id="vlien" readonly></label>
+        <div class="stack"><a class="btn" id="vpartager" target="_blank" rel="noopener">Partager sur WhatsApp</a><a class="btn" id="vouvrir">Ouvrir le tirage</a></div></div>
+    </div></section>
+</div>
+
+<div id="joueur" hidden>
+  <section id="choix"><h2 id="hchoix">Qui es-tu ?</h2><div class="names" id="noms"></div>
+    <p class="note" id="nchoix"></p></section>
   <section id="resultat" hidden>
     <h2 id="qui" tabindex="-1"></h2>
     <svg id="scene" viewBox="0 0 360 330" aria-hidden="true">
@@ -80,6 +106,7 @@ textarea{min-height:230px}
   <section><button id="voir" aria-expanded="false" style="width:100%">Voir les tirages de toute la ligue</button>
     <div id="tous" hidden style="margin-top:12px"><table><thead><tr><th>Joueur</th><th>Capitaine</th><th>Supersub</th></tr></thead><tbody id="lignes"></tbody></table></div>
     <p class="note">Un seul tirage par joueur et par journée. Recharger la page ou changer de téléphone donne le même résultat.</p></section>
+  <section id="rvote" hidden><h2>Résultat du vote</h2><table><thead><tr><th>Joueur</th><th>Voix</th></tr></thead><tbody id="rlignes"></tbody></table><p class="note" id="rnote"></p></section>
 </div>
 
 <form id="orga" hidden>
@@ -88,8 +115,8 @@ textarea{min-height:230px}
   <label>Club interdit (adversaire de l'Aviron Bayonnais)<select id="fx" required></select></label>
   <label>Pseudos des joueurs, un par ligne<textarea id="fp" required></textarea></label>
   <p id="err" role="alert"></p>
-  <div class="stack"><button class="main">Créer le lien du tirage</button></div>
-  <div id="sortie" hidden style="margin-top:20px"><label>Lien à partager<input id="lien" readonly></label>
+  <div class="stack"><button class="main" value="v">Créer le lien du vote</button><button value="t">Sans vote : tirage pour toute la ligue</button></div>
+  <div id="sortie" hidden style="margin-top:20px"><label><span id="tlien"></span><input id="lien" readonly></label>
     <div class="stack"><a class="btn" id="partager" target="_blank" rel="noopener">Partager sur WhatsApp</a><a class="btn" id="ouvrir">Ouvrir le tirage</a></div></div>
 </form>
 </main>
@@ -101,16 +128,38 @@ const SAISON="2026-2027",$=i=>document.getElementById(i);
 const cle=s=>s.normalize("NFKC").trim().toLowerCase().replace(/\s+/g," ");
 function graine(s){let h=2166136261;for(const b of new TextEncoder().encode(s))h=Math.imul(h^b,16777619);return h>>>0}
 function alea(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-// Le tirage dépend seulement de la saison, de la journée, du club interdit et du pseudo
+// Le tirage dépend de la saison, de la journée, du club interdit, du pseudo et, après un vote, des bulletins (c.s)
 function tirage(c,nom){
-  const l=Object.keys(CLUBS).filter(k=>k!==c.x),r=alea(graine([SAISON,c.j,c.x,cle(nom)].join("|")));
+  const l=Object.keys(CLUBS).filter(k=>k!==c.x),r=alea(graine([SAISON,c.j,c.x,cle(nom),...(c.s?[c.s]:[])].join("|")));
   const cap=l.splice(Math.floor(r()*l.length),1)[0];
   return[CLUBS[cap],CLUBS[l[Math.floor(r()*l.length)]]];
 }
-function coder(c){let s="";for(const b of new TextEncoder().encode([c.j,c.x,...c.p].join("\n")))s+=String.fromCharCode(b);return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
-function decoder(h){try{const s=atob(h.replace(/-/g,"+").replace(/_/g,"/"));const[j,x,...p]=new TextDecoder("utf-8",{fatal:true}).decode(Uint8Array.from(s,c=>c.charCodeAt(0))).split("\n");return +j>=1&&+j<=26&&Object.hasOwn(CLUBS,x)&&p.length?{j:+j,x,p}:null}catch(e){return null}}
+function enc(l){let s="";for(const b of new TextEncoder().encode(l.join("\n")))s+=String.fromCharCode(b);return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function dec(h){const s=atob(h.replace(/-/g,"+").replace(/_/g,"/"));return new TextDecoder("utf-8",{fatal:true}).decode(Uint8Array.from(s,c=>c.charCodeAt(0))).split("\n")}
+// Trois sortes de liens : sans préfixe = tirage pour tous, "v." = vote, "e." = tirage des trois élus
+const coder=c=>enc([c.j,c.x,...c.p]);
+function decoder(h){try{
+  const m=/^([ve])\./.exec(h),[j,x,...p]=dec(m?h.slice(2):h);
+  if(!(+j>=1&&+j<=26&&Object.hasOwn(CLUBS,x)&&p.length))return null;
+  const c={j:+j,x,p,mode:m?m[1]:"t"};
+  if(c.mode==="v")return p.length>3?c:null;
+  if(c.mode==="e"){const[g,n,...l]=p;c.s=g;c.n=+n;c.r=l.map(t=>{const[a,b]=t.split("\t");return[a,+b]});c.p=c.r.slice(0,3).map(a=>a[0]);if(!g||c.p.length<3||c.r.some(a=>!(a[1]>=0)))return null}
+  return c}catch(e){return null}}
+// Un bulletin finit par un code : [J14-votant:choix,choix,choix-empreinte de la liste]
+const empreinte=c=>graine([c.j,c.x,...c.p].join("\n")).toString(36).padStart(4,"0").slice(-4);
+function depouiller(c,txt){
+  const b=new Map,q={doubles:0,refus:0};
+  for(const m of txt.matchAll(/\[J(\d+)-(\d+):(\d+),(\d+),(\d+)-(\w{4})\]/g)){
+    const v=+m[2]-1,ch=[m[3],m[4],m[5]].map(n=>n-1).sort((a,b)=>a-b);
+    if(+m[1]!==c.j||m[6]!==empreinte(c)||!c.p[v]||ch.some(n=>!c.p[n]||n===v)||new Set(ch).size<3){q.refus++;continue}
+    if(b.has(v))q.doubles++;b.set(v,ch)}
+  const s=graine([...b].sort((a,b)=>a[0]-b[0]).map(([v,ch])=>v+":"+ch).join("|")).toString(36);
+  const r=c.p.map((n,i)=>[n,[...b.values()].filter(ch=>ch.includes(i)).length,alea(graine(s+"|"+cle(n)))()]).sort((a,b)=>b[1]-a[1]||a[2]-b[2]);
+  return{...q,s,r,n:b.size,manque:c.p.filter((_,i)=>!b.has(i))}
+}
 const wa=t=>"https://wa.me/?text="+encodeURIComponent(t);
 const base=location.href.split("#")[0];
+const voirTxt=()=>cfg&&cfg.mode==="e"?"Voir les tirages des trois élus":"Voir les tirages de toute la ligue";
 let cfg,actuel,essai=0,vol=0;
 
 const COUL={ab:"#5fb4e5",ubb:"#6d1a36",co:"#2b6cb0",asm:"#f2b705",sr:"#111",lou:"#d0202e",mhr:"#1d3c78",sp:"#1f7a4d",usap:"#c8102e",r92:"#8fc6ea",sfp:"#e0368c",rct:"#b00020",st:"#c8102e",rcv:"#1b4f9c"};
@@ -156,22 +205,67 @@ $("botter").onclick=()=>{
     requestAnimationFrame(image)};
   requestAnimationFrame(image);
 };
+const ligne=v=>{const tr=document.createElement("tr");for(const t of v){const td=document.createElement("td");td.textContent=t;tr.append(td)}return tr};
+const bouton=(n,f)=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>f(b);return b};
+const liste=l=>l.length>1?l.slice(0,-1).join(", ")+" et "+l[l.length-1]:l.join("");
+const egalite=r=>r[3]&&r[2][1]===r[3][1];
+let votant,choix=[],bilan;
+function voterComme(i){
+  votant=i;choix=[];$("v1").hidden=true;$("v2").hidden=false;$("vqui").textContent=cfg.p[i]+", choisis trois joueurs";
+  $("candidats").replaceChildren(...cfg.p.flatMap((n,k)=>k===i?[]:[bouton(n,b=>{
+    if(choix.includes(k))choix=choix.filter(a=>a!==k);else if(choix.length<3)choix.push(k);else{$("compte").textContent="Déjà trois choix. Retires-en un pour changer.";return}
+    b.setAttribute("aria-pressed",choix.includes(k));compter()})]));
+  for(const b of $("candidats").children)b.setAttribute("aria-pressed",false);
+  compter();$("vqui").focus();$("vqui").scrollIntoView();
+}
+function compter(){$("compte").textContent=choix.length+" sur 3"+(choix.length?" : "+liste(choix.map(k=>cfg.p[k])):"");$("voter").disabled=choix.length!==3}
+$("voter").onclick=()=>open(wa(`🗳️ Vote J${cfg.j} de ${cfg.p[votant]} : ${liste(choix.map(k=>cfg.p[k]))}\n[J${cfg.j}-${votant+1}:${choix.map(k=>k+1)}-${empreinte(cfg)}]`),"_blank","noopener");
+$("vretour").onclick=()=>{$("v2").hidden=true;$("v1").hidden=false};
+$("vdep").onclick=()=>{const o=$("urne").hidden;$("urne").hidden=!o;$("vdep").setAttribute("aria-expanded",o)};
+$("bul").oninput=()=>{
+  const d=bilan=depouiller(cfg,$("bul").value),l=[];$("vsortie").hidden=true;
+  if($("bul").value.trim()){
+    l.push(d.n?`${d.n} vote${d.n>1?"s":""} sur ${cfg.p.length}.`:"Aucun vote trouvé dans ce texte. Copie les messages en entier, avec le code entre crochets.");
+    if(d.n)l.push(d.manque.length?"Il manque : "+liste(d.manque)+".":"Tout le monde a voté.");
+    if(d.doubles)l.push("Des joueurs ont voté plusieurs fois : seul leur dernier vote compte.");
+    if(d.refus)l.push(`Vote${d.refus>1?"s":""} écarté${d.refus>1?"s":""} (autre journée, autre liste ou code modifié) : ${d.refus}.`);
+    if(d.n&&egalite(d.r))l.push("Égalité pour la troisième place : le sort départage.");
+  }
+  $("etat").replaceChildren(...l.map(t=>{const p=document.createElement("p");p.textContent=t;return p}));
+  $("scores").hidden=!d.n;$("slignes").replaceChildren(...d.r.filter(a=>a[1]).map((a,i)=>{const t=ligne(a.slice(0,2));if(i<3)t.className="elus";return t}));
+  $("clore").disabled=!d.n;$("clore").textContent=d.n&&d.manque.length?`Clore avec ${d.n} vote${d.n>1?"s":""} sur ${cfg.p.length}`:"Clore le vote";
+};
+$("clore").onclick=()=>{
+  const e=bilan.r.slice(0,3).map(a=>a[0]),u=base+"#e."+enc([cfg.j,cfg.x,bilan.s,bilan.n,...bilan.r.map(a=>a[0]+"\t"+a[1])]);
+  $("velus").textContent="Au pied : "+liste(e);$("vlien").value=u;$("vouvrir").href=u;
+  $("vpartager").href=wa(`🏉 J${cfg.j} : la ligue a voté !\nAu pied : ${liste(e)}.\nÀ vous de botter pour connaître le club de votre capitaine et de votre supersub.\nClub interdit : ${CLUBS[cfg.x]}\n${u}`);
+  $("vsortie").hidden=false;$("velus").scrollIntoView();
+};
 function init(){
   vol++;const h=location.hash.slice(1);cfg=h?decoder(h):null;
-  $("joueur").hidden=!cfg;$("orga").hidden=!!cfg;$("resultat").hidden=true;$("choix").hidden=false;
-  $("tous").hidden=true;$("voir").setAttribute("aria-expanded","false");$("voir").textContent="Voir les tirages de toute la ligue";
-  if(cfg){
+  const vote=cfg&&cfg.mode==="v",elu=cfg&&cfg.mode==="e";
+  $("vote").hidden=!vote;$("joueur").hidden=!cfg||vote;$("orga").hidden=!!cfg;$("resultat").hidden=true;$("choix").hidden=false;$("rvote").hidden=!elu;
+  $("tous").hidden=true;$("voir").setAttribute("aria-expanded","false");$("voir").textContent=voirTxt();
+  if(vote){
+    $("titre").textContent="Journée "+cfg.j+" : le vote";
+    $("sous").textContent="Vote pour trois joueurs : eux seuls devront suivre le tirage au sort du capitaine et du supersub.";
+    $("v1").hidden=false;$("v2").hidden=true;$("urne").hidden=true;$("vdep").setAttribute("aria-expanded","false");$("bul").value="";$("bul").oninput();
+    $("votants").replaceChildren(...cfg.p.map((n,i)=>bouton(n,()=>voterComme(i))));
+  }else if(cfg){
     $("titre").textContent="Journée "+cfg.j+" : capitaine et supersub";
     $("sous").textContent=`Le sort choisit parmi 13 clubs. Interdit cette semaine : ${CLUBS[cfg.x]}.`;
     $("noms").replaceChildren(...cfg.p.map(n=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>montrer(n);return b}));
-    $("lignes").replaceChildren(...cfg.p.map(n=>{const tr=document.createElement("tr");for(const v of[n,...tirage(cfg,n)]){const td=document.createElement("td");td.textContent=v;tr.append(td)}return tr}));
+    $("hchoix").textContent=elu?"Les trois élus de la ligue":"Qui es-tu ?";
+    $("nchoix").textContent=elu?"Les autres joueurs choisissent librement leur capitaine et leur supersub.":"Ton pseudo n'y est pas ? Demande à l'organisateur de t'ajouter et de renvoyer un lien.";
+    if(elu){$("rlignes").replaceChildren(...cfg.r.filter(a=>a[1]).map((a,i)=>{const t=ligne(a);if(i<3)t.className="elus";return t}));$("rnote").textContent=`${cfg.n} vote${cfg.n>1?"s":""} sur ${cfg.r.length} joueurs.`+(egalite(cfg.r)?" Égalité pour la troisième place, départagée par le sort.":"")}
+    $("lignes").replaceChildren(...cfg.p.map(n=>ligne([n,...tirage(cfg,n)])));
   }else{
     $("titre").textContent="Capitaine et supersub";
-    $("sous").textContent=h?"Ce lien est incomplet. Redemande-le, ou prépare un nouveau tirage ici.":"Prépare le tirage de la journée, puis partage le lien à ta ligue.";
+    $("sous").textContent=h?"Ce lien est incomplet. Redemande-le, ou prépare une nouvelle journée ici.":"Prépare la journée, puis partage le lien du vote à ta ligue.";
   }
 }
 $("retour").onclick=()=>{vol++;$("resultat").hidden=true;$("choix").hidden=false};
-$("voir").onclick=()=>{const o=$("tous").hidden;$("tous").hidden=!o;$("voir").setAttribute("aria-expanded",o);$("voir").textContent=o?"Masquer les tirages":"Voir les tirages de toute la ligue"};
+$("voir").onclick=()=>{const o=$("tous").hidden;$("tous").hidden=!o;$("voir").setAttribute("aria-expanded",o);$("voir").textContent=o?"Masquer les tirages":voirTxt()};
 $("envoyer").onclick=()=>{const r=tirage(cfg,actuel);open(wa(`🏉 J${cfg.j}, tirage de ${actuel}\nCapitaine : ${r[0]}\nSupersub : ${r[1]}`),"_blank","noopener")};
 for(let j=1;j<=26;j++)$("fj").add(new Option("Journée "+j,j));
 $("fx").add(new Option("Choisir un club",""));
@@ -182,10 +276,11 @@ $("orga").oninput=()=>{$("sortie").hidden=true};
 try{$("fp").value=localStorage.getItem("tirage-pseudos")||""}catch(e){}
 $("orga").onsubmit=e=>{
   e.preventDefault();const vus=new Set,p=$("fp").value.split("\n").map(s=>s.trim().replace(/\s+/g," ")).filter(s=>s&&!vus.has(cle(s))&&vus.add(cle(s)));
-  $("err").textContent=p.length?"":"Ajoute au moins un pseudo.";if(!p.length)return;
+  const v=e.submitter?.value!=="t",min=v?4:1;$("sortie").hidden=true;$("err").textContent=p.length>=min?"":v?"Il faut au moins quatre pseudos pour voter.":"Ajoute au moins un pseudo.";if(p.length<min)return;
   try{localStorage.setItem("tirage-pseudos",p.join("\n"))}catch(e){}
-  const c={j:+$("fj").value,x:$("fx").value,p},u=base+"#"+coder(c);
-  $("lien").value=u;$("ouvrir").href=u;$("partager").href=wa(`🏉 J${c.j} : tire au sort le club de ton capitaine et de ton supersub.\nClub interdit : ${CLUBS[c.x]}\n${u}`);$("sortie").hidden=false;
+  const c={j:+$("fj").value,x:$("fx").value,p},u=base+"#"+(v?"v.":"")+coder(c);
+  $("tlien").textContent=v?"Lien du vote":"Lien du tirage";$("ouvrir").textContent=v?"Ouvrir le vote":"Ouvrir le tirage";
+  $("lien").value=u;$("ouvrir").href=u;$("partager").href=wa(v?`🗳️ J${c.j} : vote pour les trois joueurs qui devront suivre le tirage au sort du capitaine et du supersub.\nClub interdit : ${CLUBS[c.x]}\n${u}`:`🏉 J${c.j} : tire au sort le club de ton capitaine et de ton supersub.\nClub interdit : ${CLUBS[c.x]}\n${u}`);$("sortie").hidden=false;
 };
 onhashchange=init;init();
 </script>
